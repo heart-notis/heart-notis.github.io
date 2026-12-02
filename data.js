@@ -99,7 +99,8 @@ window.SITE_DATA = {
       "world": "SIGNAL",
       "tagline": "너무 진심이 되지는 말아요, 서로 부담스럽잖아.",
       "tags": [
-        "WHIF"
+        "WHIF",
+        "합작"
       ],
       "image": "images/post-mwspzf0v78ao-mwt41224.webp",
       "adult": true,
@@ -113,7 +114,8 @@ window.SITE_DATA = {
       "previewX": 50,
       "previewZoom": 1,
       "links": {
-        "WHIF": "https://whif.io/characters/89bb2cbc-e888-4305-bd90-f3be49e8933e"
+        "WHIF": "https://whif.io/characters/89bb2cbc-e888-4305-bd90-f3be49e8933e",
+        "합작": "https://www.whif.io/universes/e8968ab3-4c05-493d-9b0b-1f5f61139861"
       },
       "spoiler": true,
       "theme": "rose",
@@ -139,7 +141,7 @@ window.SITE_DATA = {
       "cardKey": "1d2q347",
       "songUrl": "https://youtu.be/lGvJ0PIobrw?si=94IliHW8cGkN1sfk",
       "songTitle": "No Strings Attached",
-      "updatedAt": "2026-11-27T02:24:24.464Z"
+      "updatedAt": "2026-12-02T12:16:11.753Z"
     },
     {
       "id": "mwso99e36g7y",
