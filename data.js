@@ -762,7 +762,8 @@ window.SITE_DATA = {
       "tags": [
         "TEAPOT",
         "WHIF",
-        "TINGLE"
+        "TINGLE",
+        "TIKITA"
       ],
       "image": "images/post-mwrlmy5purob-mwt41224.webp",
       "adult": true,
@@ -775,7 +776,8 @@ window.SITE_DATA = {
       "links": {
         "TEAPOT": "https://teapotchat.com/character/DYUZO1ey0rJOutVFTvDu",
         "WHIF": "https://whif.io/characters/b25d7594-d064-491d-bc18-da71224ccc04",
-        "TINGLE": "https://tingle.chat/chat/characters/59176"
+        "TINGLE": "https://tingle.chat/chat/characters/59176",
+        "TIKITA": "https://tikita.ai/story/C8J1N6MH?referrer=1LM8IZ"
       },
       "previewPos": 25,
       "previewX": 50,
@@ -789,7 +791,8 @@ window.SITE_DATA = {
         "괜히 돌아다니지 말고 앉아서 쉬기나 해."
       ],
       "slug": "1",
-      "cardKey": "1rd9v5f"
+      "cardKey": "1rd9v5f",
+      "updatedAt": "2026-12-02T07:39:52.432Z"
     }
   ]
 };
