@@ -2574,7 +2574,11 @@
       const BAR = { en: ["This page is in Korean", "Read it in your language", "Translate"], ja: ["このページは韓国語です", "日本語で読めます", "翻訳する"], zh: ["此页面为韩语", "用你的语言阅读", "翻译"], es: ["Esta página está en coreano", "Léela en tu idioma", "Traducir"] };
       // 📱 홈 화면 앱엔 번역 메뉴가 없어요 → 브라우저로 열면(?tr=언어) 거기서 이 안내가 바로 떠요
       const noMenu = isStandalone, GL = "🌐";
-      const bUrl = l => `${location.origin}/?tr=${l}`;
+      // 안드로이드는 크롬 앱으로, 아이폰은 사파리 앱으로 바로 열어요 (앱 안 미니 브라우저엔 번역 메뉴가 없어서)
+      const bUrl = l => { const path = `${location.host}/?tr=${l}`;
+        if (/Android/.test(ua)) return `intent://${path}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent("https://" + path)};end`;
+        if (isIOS) return `x-safari-https://${path}`;
+        return `https://${path}`; };
       function open(lang) {
         let cur = lang || dev;
         const el = document.createElement("div"); el.className = "shr-wrap";
@@ -2583,7 +2587,7 @@
           el.innerHTML = `<div class="shr-dim" data-x></div><div class="shr ins"><div class="shr-hdl"></div><b class="shr-t">${t.t}</b>
             <div class="tr-lang">${Object.keys(T).map(k => `<button type="button" data-l="${k}" class="${k === cur ? "on" : ""}" translate="no">${T[k].n}</button>`).join("")}</div>
             <div class="tr-note">${t.note} · <span translate="no">${BR[br]}</span></div>
-            ${noMenu ? `<div class="tr-app" translate="no">${t.app}</div><a class="tr-open" href="${bUrl(cur)}" target="_blank" rel="noopener" translate="no">${GL} ${t.op} ↗</a>`
+            ${noMenu ? `<div class="tr-app" translate="no">${t.app}</div><a class="tr-open" href="${bUrl(cur)}" ${/Android/.test(ua) || isIOS ? "" : `target="_blank" rel="noopener"`} translate="no">${GL} ${t.op} ↗</a>`
               : steps.map(([a, b, c], k) => `<div class="ins-st" translate="no"><span>${k + 1}</span>${a ? a + " " : ""}<em>${b}</em>${c ? " " + c : ""}</div>`).join("") + (/android|iosSafari|iosChrome/.test(br) ? `<div class="tr-hint" translate="no">💡 ${t.hint}</div>` : "")}
             <div class="shr-btns"><button class="go" data-x style="flex:1" translate="no">${t.ok}</button></div></div>`;
           if (el.isConnected) el.querySelector(".shr").style.transition = "none";
