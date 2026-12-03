@@ -1215,7 +1215,7 @@
     .tr-lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; } .tr-lang button { padding: 6px 12px; border-radius: 999px; border: 0; background: #f3f1fb; font-size: .78rem; font-weight: 800; color: #8a85a0; cursor: pointer; } .tr-lang button.on { background: linear-gradient(120deg, #a993f4, #74c6f0); color: #fff; }
     html.dark .tr-lang button { background: #24223a; color: #9b9cb3; } html.dark .tr-lang button.on { color: #fff; }
     .tr-open { display: flex; align-items: center; justify-content: center; gap: 6px; height: 50px; border-radius: 15px; margin: 6px 0 10px; background: linear-gradient(120deg, #a993f4, #74c6f0); color: #fff; font-weight: 800; font-size: .92rem; text-decoration: none; }
-    .tr-alt { display: block; text-align: center; font-size: .78rem; font-weight: 700; color: var(--blue); margin: 12px 0 14px; text-decoration: underline; text-underline-offset: 3px; }
+    .tr-hint { font-size: .76rem; color: var(--sub); margin: 8px 0 14px; line-height: 1.45; }
     .tr-app { font-size: .86rem; line-height: 1.5; padding: 10px 0 2px; }
     .tr-note { font-size: .78rem; color: var(--sub); margin: 4px 0 6px; line-height: 1.45; }
     .tr-bar { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); max-width: 520px; margin: 0 auto; z-index: 70; background: #fff; border-radius: 18px; box-shadow: 0 10px 30px rgba(80,60,160,.22); padding: 11px 8px 11px 14px; display: flex; align-items: center; gap: 10px; font-size: .86rem; transform: translateY(140%); transition: transform .35s ease; }
@@ -2558,24 +2558,23 @@
         : /Firefox\//.test(ua) ? "firefox" : (/Safari\//.test(ua) && !/Chrome|Chromium|Edg\//.test(ua)) ? "macSafari" : "desktop";
       const BR = { inapp: "In-app", iosChrome: "iPhone Chrome", iosSafari: "iPhone Safari", samsung: "Samsung Internet", android: "Android Chrome", firefox: "Firefox", macSafari: "Mac Safari", desktop: "PC Chrome · Edge" };
       const T = {
-        ko: { app: "앱으로 열면 번역 메뉴가 없어요 📱 아래 버튼을 누르면 브라우저에서 번역된 홈페이지가 열려요 · 다른 언어는 위에서 골라요", op: "영어로 번역해서 열기", alt: "또는 영어로 바로 번역해서 열기", n: "한국어", t: "🌐 다른 언어로 보기", note: "브라우저 번역으로 페이지 전체를 바꿔 볼 수 있어요 · 캐릭터 이름은 그대로 남아요 💜", ok: "알겠어요", L: "원하는 언어",
+        ko: { app: "앱 화면엔 번역 메뉴가 없어요 📱 아래 버튼으로 브라우저에서 열면, 거기서 번역하는 방법이 바로 떠요", op: "브라우저로 열기", hint: "번역이 메뉴에 없으면 먼저 Chrome에서 열기 / Safari로 열기를 눌러요", n: "한국어", t: "🌐 다른 언어로 보기", note: "브라우저 번역으로 페이지 전체를 바꿔 볼 수 있어요 · 캐릭터 이름은 그대로 남아요 💜", ok: "알겠어요", L: "원하는 언어",
           s: { android: [["오른쪽 위", "⋮"], ["", "번역…", "을 눌러요"], ["", "원하는 언어", " 고르면 끝!"]], iosSafari: [["주소창 왼쪽", "가가"], ["", "번역", "을 눌러요"], ["", "원하는 언어", " 고르면 끝!"]], iosChrome: [["아래쪽", "⋯"], ["", "번역", "을 눌러요"]], samsung: [["아래쪽", "≡ 메뉴"], ["", "번역기", "를 눌러요"]], firefox: [["주소창의", "번역 아이콘"], ["", "원하는 언어", " 고르면 끝!"]], macSafari: [["주소창의", "번역 아이콘"], ["", "원하는 언어", " 고르면 끝!"]], desktop: [["화면 빈 곳에서", "오른쪽 클릭"], ["", "한국어로 번역", " 대신 원하는 언어로"]], inapp: [["앱 안 화면이라 번역이 안 돼요 ·", "⋯ / ⋮"], ["", "다른 브라우저로 열기", " 후 다시 눌러주세요"]] } },
-        en: { app: "The home-screen app has no translate menu 📱 Tap below to open a translated version in your browser", op: "Open translated page", alt: "Or open a translated page right away", n: "English", t: "🌐 Translate this page", note: "Your browser can translate everything for free ✨ Character names stay as they are 💜", ok: "Got it", L: "English",
+        en: { app: "The home-screen app has no translate menu 📱 Open it in your browser below and the steps will pop up there", op: "Open in browser", hint: "No Translate in the menu? Tap Open in Chrome / Open in Safari first", n: "English", t: "🌐 Translate this page", note: "Your browser can translate everything for free ✨ Character names stay as they are 💜", ok: "Got it", L: "English",
           s: { android: [["Tap", "⋮", "at the top right"], ["Choose", "Translate…"], ["Pick", "English", "— done!"]], iosSafari: [["Tap", "aA", "in the address bar"], ["Choose", "Translate to English"]], iosChrome: [["Tap", "⋯", "at the bottom"], ["Choose", "Translate"]], samsung: [["Tap", "≡", "at the bottom"], ["Choose", "Translator"]], firefox: [["Click the", "translate icon", "in the address bar"], ["Pick", "English"]], macSafari: [["Click the", "translate icon", "in the address bar"], ["Choose", "Translate to English"]], desktop: [["", "Right-click", "anywhere on the page"], ["Choose", "Translate to English"]], inapp: [["This app's viewer can't translate ·", "⋯ / ⋮"], ["Choose", "Open in browser", "and tap 🌐 again"]] } },
-        ja: { app: "ホーム画面アプリには翻訳メニューがありません 📱 下のボタンでブラウザに翻訳済みページが開きます", op: "翻訳されたページを開く", alt: "または翻訳済みページをすぐ開く", n: "日本語", t: "🌐 このページを翻訳", note: "ブラウザの翻訳機能で全部読めます ✨ キャラ名はそのまま残ります 💜", ok: "OK", L: "日本語",
+        ja: { app: "ホーム画面アプリには翻訳メニューがありません 📱 下のボタンでブラウザで開くと、翻訳の方法が表示されます", op: "ブラウザで開く", hint: "メニューに翻訳がない時は、先に「Chromeで開く / Safariで開く」を", n: "日本語", t: "🌐 このページを翻訳", note: "ブラウザの翻訳機能で全部読めます ✨ キャラ名はそのまま残ります 💜", ok: "OK", L: "日本語",
           s: { android: [["右上の", "⋮", "をタップ"], ["", "翻訳…", "を選択"], ["", "日本語", "を選んで完了!"]], iosSafari: [["アドレスバーの", "ぁあ", "をタップ"], ["", "日本語に翻訳", "を選択"]], iosChrome: [["下の", "⋯", "をタップ"], ["", "翻訳", "を選択"]], samsung: [["下の", "≡", "をタップ"], ["", "翻訳", "を選択"]], firefox: [["アドレスバーの", "翻訳アイコン", "をクリック"], ["", "日本語", "を選択"]], macSafari: [["アドレスバーの", "翻訳アイコン", "をクリック"], ["", "日本語に翻訳", "を選択"]], desktop: [["ページ上で", "右クリック"], ["", "日本語に翻訳", "を選択"]], inapp: [["アプリ内では翻訳できません ·", "⋯ / ⋮"], ["", "ブラウザで開く", "→ もう一度 🌐"]] } },
-        zh: { app: "主屏幕应用没有翻译菜单 📱 点下面按钮，会在浏览器打开翻译好的页面", op: "打开翻译后的页面", alt: "或直接打开翻译后的页面", n: "中文", t: "🌐 翻译此页面", note: "用浏览器自带的翻译就能看懂全部内容 ✨ 角色名会保持原样 💜", ok: "好的", L: "中文",
+        zh: { app: "主屏幕应用没有翻译菜单 📱 点下面按钮用浏览器打开，会显示翻译方法", op: "用浏览器打开", hint: "菜单里没有翻译时，请先点「在 Chrome / Safari 中打开」", n: "中文", t: "🌐 翻译此页面", note: "用浏览器自带的翻译就能看懂全部内容 ✨ 角色名会保持原样 💜", ok: "好的", L: "中文",
           s: { android: [["点右上角", "⋮"], ["选择", "翻译…"], ["选", "中文", "就好啦!"]], iosSafari: [["点地址栏的", "大小"], ["选择", "翻译为中文"]], iosChrome: [["点底部", "⋯"], ["选择", "翻译"]], samsung: [["点底部", "≡"], ["选择", "翻译"]], firefox: [["点地址栏的", "翻译图标"], ["选", "中文"]], macSafari: [["点地址栏的", "翻译图标"], ["选择", "翻译为中文"]], desktop: [["在页面上", "点右键"], ["选择", "翻译成中文"]], inapp: [["应用内无法翻译 ·", "⋯ / ⋮"], ["选择", "在浏览器中打开", "再点 🌐"]] } },
-        es: { app: "La app de inicio no tiene menú de traducción 📱 Toca abajo para abrir la página traducida en tu navegador", op: "Abrir página traducida", alt: "O abre la página ya traducida", n: "Español", t: "🌐 Traducir esta página", note: "Tu navegador puede traducir todo gratis ✨ Los nombres de los personajes no cambian 💜", ok: "Entendido", L: "español",
+        es: { app: "La app de inicio no tiene menú de traducción 📱 Ábrela en tu navegador y verás los pasos allí", op: "Abrir en el navegador", hint: "¿No ves Traducir? Toca primero Abrir en Chrome / Safari", n: "Español", t: "🌐 Traducir esta página", note: "Tu navegador puede traducir todo gratis ✨ Los nombres de los personajes no cambian 💜", ok: "Entendido", L: "español",
           s: { android: [["Toca", "⋮", "arriba a la derecha"], ["Elige", "Traducir…"], ["Elige", "español", "¡y listo!"]], iosSafari: [["Toca", "AA", "en la barra de dirección"], ["Elige", "Traducir al español"]], iosChrome: [["Toca", "⋯", "abajo"], ["Elige", "Traducir"]], samsung: [["Toca", "≡", "abajo"], ["Elige", "Traductor"]], firefox: [["Haz clic en el", "icono de traducir"], ["Elige", "español"]], macSafari: [["Haz clic en el", "icono de traducir"], ["Elige", "Traducir al español"]], desktop: [["", "Clic derecho", "en la página"], ["Elige", "Traducir al español"]], inapp: [["Aquí no se puede traducir ·", "⋯ / ⋮"], ["Elige", "Abrir en el navegador", "y vuelve a tocar 🌐"]] } }
       };
       const sys = (navigator.language || "en").slice(0, 2).toLowerCase();
       const dev = T[sys] ? sys : "en";
       const BAR = { en: ["This page is in Korean", "Read it in your language", "Translate"], ja: ["このページは韓国語です", "日本語で読めます", "翻訳する"], zh: ["此页面为韩语", "用你的语言阅读", "翻译"], es: ["Esta página está en coreano", "Léela en tu idioma", "Traducir"] };
-      // 📱 홈 화면 앱 · 앱 안 화면엔 브라우저 번역 메뉴가 없어서 → 구글 번역으로 열린 페이지를 브라우저에서 열어줘요
-      const noMenu = isStandalone || inAppBrowser, GL = "🌐";
-      const GT = { ko: "en", en: "en", ja: "ja", zh: "zh-CN", es: "es" };
-      const gUrl = l => `https://${location.hostname.replace(/-/g, "--").replace(/\./g, "-")}.translate.goog${location.pathname}?_x_tr_sl=ko&_x_tr_tl=${GT[l] || "en"}&_x_tr_hl=${GT[l] || "en"}&_x_tr_pto=wapp`;
+      // 📱 홈 화면 앱엔 번역 메뉴가 없어요 → 브라우저로 열면(?tr=언어) 거기서 이 안내가 바로 떠요
+      const noMenu = isStandalone, GL = "🌐";
+      const bUrl = l => `${location.origin}/?tr=${l}`;
       function open(lang) {
         let cur = lang || dev;
         const el = document.createElement("div"); el.className = "shr-wrap";
@@ -2584,8 +2583,8 @@
           el.innerHTML = `<div class="shr-dim" data-x></div><div class="shr ins"><div class="shr-hdl"></div><b class="shr-t">${t.t}</b>
             <div class="tr-lang">${Object.keys(T).map(k => `<button type="button" data-l="${k}" class="${k === cur ? "on" : ""}" translate="no">${T[k].n}</button>`).join("")}</div>
             <div class="tr-note">${t.note} · <span translate="no">${BR[br]}</span></div>
-            ${noMenu ? `<div class="tr-app" translate="no">${t.app}</div><a class="tr-open" href="${gUrl(cur)}" target="_blank" rel="noopener" translate="no">${GL} ${t.op} ↗</a>`
-              : steps.map(([a, b, c], k) => `<div class="ins-st" translate="no"><span>${k + 1}</span>${a ? a + " " : ""}<em>${b}</em>${c ? " " + c : ""}</div>`).join("") + `<a class="tr-alt" href="${gUrl(cur)}" target="_blank" rel="noopener" translate="no">${t.alt} ↗</a>`}
+            ${noMenu ? `<div class="tr-app" translate="no">${t.app}</div><a class="tr-open" href="${bUrl(cur)}" target="_blank" rel="noopener" translate="no">${GL} ${t.op} ↗</a>`
+              : steps.map(([a, b, c], k) => `<div class="ins-st" translate="no"><span>${k + 1}</span>${a ? a + " " : ""}<em>${b}</em>${c ? " " + c : ""}</div>`).join("") + (/android|iosSafari|iosChrome/.test(br) ? `<div class="tr-hint" translate="no">💡 ${t.hint}</div>` : "")}
             <div class="shr-btns"><button class="go" data-x style="flex:1" translate="no">${t.ok}</button></div></div>`;
           if (el.isConnected) el.querySelector(".shr").style.transition = "none";
         };
@@ -2597,6 +2596,8 @@
         document.addEventListener("keydown", function esc(e) { if (e.key === "Escape" && el.isConnected) { el.classList.remove("show"); setTimeout(() => el.remove(), 250); document.removeEventListener("keydown", esc); } });
       }
       btn.onclick = () => open();
+      { const q = new URLSearchParams(location.search), l = q.get("tr");   // 앱에서 "브라우저로 열기"로 왔을 때 바로 안내
+        if (l !== null) { q.delete("tr"); history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); setTimeout(() => open(T[l] ? l : undefined), 700); try { localStorage.setItem("heart_tr_bar", "1"); } catch {} } }
       // 외국어 폰에만 한 번: 아래 띠 (✕ 하거나 누르면 다시 안 떠요)
       if (sys === "ko" || /[?&]preview/.test(location.search) || isMe) return;
       try { if (localStorage.getItem("heart_tr_bar")) return; } catch { return; }
