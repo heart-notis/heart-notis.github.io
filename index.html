@@ -1211,6 +1211,16 @@
     .tb-mode { margin-left: auto; margin-right: 58px; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--blue); background: var(--blue-soft); flex-shrink: 0; transition: transform .2s; }
     .tb-mode:active { transform: scale(.9) rotate(-15deg); }
     .tb-mode svg { width: 17px; height: 17px; }
+    .tb-mode.tb-tr { margin-right: 8px; } .tb-tr + .tb-mode { margin-left: 0; } .tb-tr svg { width: 18px; height: 18px; }
+    .tr-lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 6px; } .tr-lang button { padding: 6px 12px; border-radius: 999px; border: 0; background: #f3f1fb; font-size: .78rem; font-weight: 800; color: #8a85a0; cursor: pointer; } .tr-lang button.on { background: linear-gradient(120deg, #a993f4, #74c6f0); color: #fff; }
+    html.dark .tr-lang button { background: #24223a; color: #9b9cb3; } html.dark .tr-lang button.on { color: #fff; }
+    .tr-note { font-size: .78rem; color: var(--sub); margin: 4px 0 6px; line-height: 1.45; }
+    .tr-bar { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); max-width: 520px; margin: 0 auto; z-index: 70; background: #fff; border-radius: 18px; box-shadow: 0 10px 30px rgba(80,60,160,.22); padding: 11px 8px 11px 14px; display: flex; align-items: center; gap: 10px; font-size: .86rem; transform: translateY(140%); transition: transform .35s ease; }
+    .tr-bar.show { transform: none; } .tr-bar > svg { width: 22px; height: 22px; color: #8b6ff0; flex-shrink: 0; }
+    .tr-bar b { display: block; font-size: .88rem; } .tr-bar small { color: #8a85a0; font-size: .76rem; }
+    .tr-bar .go { margin-left: auto; background: linear-gradient(120deg, #a993f4, #74c6f0); color: #fff; border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: .8rem; white-space: nowrap; cursor: pointer; }
+    .tr-bar .x { border: 0; background: none; color: #b3abd0; font-size: 1rem; padding: 6px; cursor: pointer; }
+    html.dark .tr-bar { background: #1b1a28; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
     .tb-mode .sun { display: none; } html.dark .tb-mode .sun { display: block; } html.dark .tb-mode .moon { display: none; }
     html.dark { color-scheme: dark; --ink: #ececf4; --sub: #9b9cb3; --faint: #64657a; --line: #272735; --page: #0d0d14; --blue: #a993f4; --blue-soft: #252040; --heart-soft: #252040; }
     html.dark body { background: var(--page); }
@@ -1288,6 +1298,7 @@
         <div class="tb-name" id="tbName"></div>
         <div class="tb-sub" id="tbSub"></div>
       </div>
+      <button class="tb-mode tb-tr" id="trBtn" aria-label="Translate" title="Translate · 번역"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.8 5.7 3.8 9s-1.2 6.3-3.8 9c-2.6-2.7-3.8-5.7-3.8-9S9.4 5.7 12 3z"/></svg></button>
       <button class="tb-mode" id="modeBtn" aria-label="다크 모드 바꾸기"><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
       <button class="sticker sticker-top" data-face="top" data-other="top2" aria-label="스티커"><img alt="" /></button>
     </header>
@@ -1305,10 +1316,10 @@
           <button class="follow" id="followBtn">팔로우</button>
         </div>
       </div>
-      <h1 class="p-name"><span id="pName"></span>
+      <h1 class="p-name"><span id="pName" translate="no"></span>
         <svg class="verified" viewBox="0 0 24 24"><path fill="url(#hg)" d="M12 21.5s-9-5.4-10.8-11C.1 6.4 2.7 2.5 6.7 2.5c2.3 0 4.1 1.2 5.3 3.1 1.2-1.9 3-3.1 5.3-3.1 4 0 6.6 3.9 5.5 8C21 16.1 12 21.5 12 21.5z"/><path d="M8 11.6l2.7 2.7 5.3-5.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </h1>
-      <div class="p-handle" id="pHandle"></div>
+      <div class="p-handle" id="pHandle" translate="no"></div>
       <p class="p-bio" id="pBio"></p>
       <div class="p-meta" id="pMeta"></div>
       <div class="p-counts">
@@ -1446,7 +1457,7 @@
     };
     const longDate = d => { const dt = toDay(d); return isNaN(dt) ? "" : `${dt.getFullYear()}년 ${dt.getMonth() + 1}월 ${dt.getDate()}일`; };
     const PLAT_CLS = { WHIF: "p-whif", TINGLE: "p-tingle", BLOOM: "p-bloom", TEAPOT: "p-teapot", POSTYPE: "p-postype", CAVEDUCK: "p-caveduck", TIKITA: "p-tikita", "합작": "p-hap" };
-    const hashtags = c => c.tags.map(t => { const k = t.replace(/\s/g, ""); return `<span class="hash${PLAT_CLS[k.toUpperCase()] || PLAT_CLS[k] ? " " + (PLAT_CLS[k.toUpperCase()] || PLAT_CLS[k]) : ""}">#${esc(k)}</span>`; }).join(" ");
+    const hashtags = c => c.tags.map(t => { const k = t.replace(/\s/g, ""); return `<span translate="no" class="hash${PLAT_CLS[k.toUpperCase()] || PLAT_CLS[k] ? " " + (PLAT_CLS[k.toUpperCase()] || PLAT_CLS[k]) : ""}">#${esc(k)}</span>`; }).join(" ");
 
     const I = {
       world: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20.2s-7.6-4.6-9.2-9.4C1.6 7.2 3.8 3.8 7.3 3.8c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.5 0 5.7 3.4 4.5 7C19.6 15.6 12 20.2 12 20.2z"/><path d="M8.6 9.4c.4-1 1.1-1.6 2-1.8" stroke-linecap="round"/></svg>`,
@@ -1544,7 +1555,7 @@
       return `<div class="upd-mini">🛠️ 업데이트 <b>${esc(String(L[0].d).slice(5).replace("-", "/"))}</b><span>${escH(L[0].t)}</span></div>`;
     };
     const headHTML = (d, label) => `
-      <div class="t-head"><b>${esc(profile.name)}</b>${I.verified}<span class="muted">@${esc(profile.handle)} · ${label || shortDate(d)}</span></div>`;
+      <div class="t-head"><b translate="no">${esc(profile.name)}</b>${I.verified}<span class="muted">@${esc(profile.handle)} · ${label || shortDate(d)}</span></div>`;
     // ✦ 스포일러 공개 예정일: "12월 3일 공개 예정" (지난 날짜/오늘이면 "오늘 공개")
     const cdText = ms => { const t = Math.max(0, Math.floor(ms / 1000)), p = n => String(n).padStart(2, "0"); return `${p(Math.floor(t / 3600))}:${p(Math.floor(t % 3600 / 60))}:${p(t % 60)}`; };
     setInterval(() => document.querySelectorAll("[data-cd]").forEach(el => { const left = +el.dataset.cd - Date.now(); el.textContent = cdText(left); if (left <= 0) el.closest(".cd-live")?.remove(); }), 1000);
@@ -1700,11 +1711,11 @@
           <div class="t-main">
             <div class="spoil-tag"><span>✦ SPOILER</span>${c.releaseDate && c.id ? `<button class="notify-btn ${pushSubs[c.id] ? "on" : ""}" data-notify="${esc(c.id)}"><span class="bell">🔔</span>${pushSubs[c.id] ? "알림 신청됨" : "공개 알림"}</button>` : ""}</div>
             ${headHTML(c.date, releaseLabel(c.releaseDate, c.releaseTime))}${(() => { const at = releaseAt(c); return at && at - Date.now() > 0 && at - Date.now() < 86400000 ? `<div class="cd-live">✦ 공개까지 <b data-cd="${at}">${cdText(at - Date.now())}</b></div>` : ""; })()}
-            <p class="t-title">${escH(c.name)}</p>
+            <p class="t-title"><span translate="no">${escH(c.name)}</span></p>
             <p class="t-tags">${hashtags(c)}</p>
             ${c.image ? `<div class="t-media preview${c.tagline ? " can-talk" : ""}" style="--pv:${typeof c.previewPos === "number" ? c.previewPos : 25}%;--px:${typeof c.previewX === "number" ? c.previewX : 50}%;--pz:${typeof c.previewZoom === "number" ? c.previewZoom : 1}">${mediaHTML(c)}${veilHTML(c)}${c.tagline ? `
               <span class="spoil-typing" role="button" aria-label="한마디 보기"><i></i><i></i><i></i></span>
-              <div class="spoil-bubble"><b>${escH(c.name)}</b>${fmtText(c.tagline)}</div>` : ""}</div>`
+              <div class="spoil-bubble"><b><span translate="no">${escH(c.name)}</span></b>${fmtText(c.tagline)}</div>` : ""}</div>`
               : (c.tagline ? `<p class="t-tagline">${fmtText(c.tagline)}</p>` : "")}
           </div>
         </article>`;
@@ -1718,7 +1729,7 @@
           <div class="t-main">
             <div class="lock-note">${ic} <b>${t}</b></div>
             ${headHTML(c.date)}
-            <p class="t-title">${escH(c.name)}</p>
+            <p class="t-title"><span translate="no">${escH(c.name)}</span></p>
             ${c.tagline ? `<p class="t-tagline">${fmtText(c.tagline)}</p>` : ""}
             <p class="t-tags">${hashtags(c)}</p>
             ${c.image ? `<div class="t-media preview" style="--pv:${typeof c.previewPos === "number" ? c.previewPos : 25}%;--px:${typeof c.previewX === "number" ? c.previewX : 50}%;--pz:${typeof c.previewZoom === "number" ? c.previewZoom : 1}">${mediaHTML(c)}${veilHTML(c)}</div>` : ""}
@@ -1733,7 +1744,7 @@
           <div class="t-main">
             ${isPort(c) ? `<div class="port-tag"><span>${ARW} 이식 예정</span>${portInfo(c) ? `<em>${escH(portInfo(c))}</em>` : ""}</div>` : portDoneTag(c)}
             ${headHTML(isReleased(c) ? c.releaseDate : c.date)}${updNote(c) || logMini(c)}
-            <p class="t-title">${escH(c.name)}${isBday(c) ? `<span class="bday-tag">🎂 생일</span>` : isBdayTmr(c) ? `<span class="bday-tag soon">🎂 내일 생일</span>` : ""}${c.contest ? `<span class="ct-tag">🏆 공모전</span>` : ""}${ytId(c.songUrl) ? `<span class="sg-tag">♪ 테마곡</span>` : ""}${isNoPort(c) ? `<span class="np-tag">🚫 이식 불가${npLabel(c) ? " " + npLabel(c) : ""}</span>` : ""}</p>
+            <p class="t-title"><span translate="no">${escH(c.name)}</span>${isBday(c) ? `<span class="bday-tag">🎂 생일</span>` : isBdayTmr(c) ? `<span class="bday-tag soon">🎂 내일 생일</span>` : ""}${c.contest ? `<span class="ct-tag">🏆 공모전</span>` : ""}${ytId(c.songUrl) ? `<span class="sg-tag">♪ 테마곡</span>` : ""}${isNoPort(c) ? `<span class="np-tag">🚫 이식 불가${npLabel(c) ? " " + npLabel(c) : ""}</span>` : ""}</p>
             ${c.tagline ? `<p class="t-tagline">${fmtText(c.tagline)}</p>` : ""}
             <p class="t-tags${isUpdated(c) ? " has-upd" : ""}">${isUpdated(c) ? `<span class="tg-l">${hashtags(c)}</span>` : hashtags(c)}${isUpdated(c) ? `<span class="upd-tag">✦ UPDATE</span>` : ""}</p>
             <div class="t-media preview" style="--pv:${typeof c.previewPos === "number" ? c.previewPos : 25}%;--px:${typeof c.previewX === "number" ? c.previewX : 50}%;--pz:${typeof c.previewZoom === "number" ? c.previewZoom : 1}">${mediaHTML(c)}${c.adult ? `<span class="badge">19+</span>` : ""}${allImgs(c).length > 1 ? `<span class="many">${I.photos}${allImgs(c).length}</span>` : ""}<span class="expand">♡ 전체 보기</span></div>
@@ -2024,10 +2035,10 @@
         <div class="d-body">
           <div class="d-head">
             ${meAva()}
-            <div><div class="name">${esc(profile.name)}${I.verified}</div><div class="handle">@${esc(profile.handle)}</div></div>
+            <div><div class="name" translate="no">${esc(profile.name)}${I.verified}</div><div class="handle">@${esc(profile.handle)}</div></div>
           </div>
           ${isPort(c) ? `<div class="port-tag" style="margin:14px 0 10px"><span>${ARW} 이식 예정</span>${portInfo(c) ? `<em>${escH(portInfo(c))}</em>` : ""}</div>` : portDoneTag(c, ' style="margin:14px 0 10px"')}
-          <div class="d-title">${escH(c.name)}${isBday(c) ? `<span class="bday-tag">🎂 생일</span>` : isBdayTmr(c) ? `<span class="bday-tag soon">🎂 내일 생일</span>` : ""}${c.world ? `<span class="d-world" data-world-go="${esc(c.world)}" role="button" title="이 세계관 캐릭터 모아보기">${escH(c.world)}<em class="dw-go">›</em></span>` : ""}</div>
+          <div class="d-title"><span translate="no">${escH(c.name)}</span>${isBday(c) ? `<span class="bday-tag">🎂 생일</span>` : isBdayTmr(c) ? `<span class="bday-tag soon">🎂 내일 생일</span>` : ""}${c.world ? `<span class="d-world" data-world-go="${esc(c.world)}" role="button" title="이 세계관 캐릭터 모아보기">${escH(c.world)}<em class="dw-go">›</em></span>` : ""}</div>
           ${c.contest ? `<div class="ct-line">🏆 <span>${c.contestName ? `<b>${escH(c.contestName)}</b> ` : "<b>공모전</b> "}출품작</span>${c.contestResult ? `<em>${escH(c.contestResult)}</em>` : ""}</div>` : ""}
           ${isNoPort(c) ? `<div class="np-line">🚫 <span>${c.noPortUntil ? (() => { const [, m, d] = c.noPortUntil.split("-"); return `${+m}월 ${+d}일까지 이식 불가`; })() : "이식 불가"}</span>${c.noPortReason ? `<em>${escH(c.noPortReason)}</em>` : ""}</div>` : ""}
           ${c.tagline ? `<div class="d-tagline">${fmtText(c.tagline)}</div>` : ""}
@@ -2046,12 +2057,12 @@
             <button class="act share" data-share="${i}" aria-label="공유">${I.share}</button>
           </div>
         </div>
-        ${chatLinks(c).length ? `<div class="chat-ctas">${chatLinks(c).map(([t, url]) => `<a class="chat-cta" href="${esc(url)}" target="_blank" rel="noopener" data-cta="${esc(isCollab(t) ? "합작" : t || "link")}">${isCollab(t) ? `${I.world} ${c.world ? `${escH(c.world)} 보러 가기` : "합작 세계관 보러 가기"}` : `${I.reply} ${t ? `${esc(t)}에서 대화하기` : `${escH(c.name)}와 대화하러 가기`}`}</a>`).join("")}</div>` : ""}
+        ${chatLinks(c).length ? `<div class="chat-ctas">${chatLinks(c).map(([t, url]) => `<a class="chat-cta" href="${esc(url)}" target="_blank" rel="noopener" data-cta="${esc(isCollab(t) ? "합작" : t || "link")}">${isCollab(t) ? `${I.world} ${c.world ? `${escH(c.world)} 보러 가기` : "합작 세계관 보러 가기"}` : `${I.reply} ${t ? `${esc(t)}에서 대화하기` : `<span translate="no">${escH(c.name)}</span>와 대화하러 가기`}`}</a>`).join("")}</div>` : ""}
         ${c.greeting ? `
         <article class="tweet reply-tweet">
           ${charAva(c)}
           <div class="t-main">
-            <div class="t-head"><b>${escH(c.name)}</b><span class="muted">· ${escH(c.world || "")}</span></div>
+            <div class="t-head"><b><span translate="no">${escH(c.name)}</span></b><span class="muted">· ${escH(c.world || "")}</span></div>
             <div class="reply-to">답글 대상: <span>{{user}}</span></div>
             <p class="t-text">${fmtText(c.greeting)}</p>
           </div>
@@ -2163,21 +2174,21 @@
       return `
         <div class="cs-wk">${"일월화수목금토".split("").map(x => `<span>${x}</span>`).join("")}</div>
         <div class="cs-gr">${g}</div>
-        ${selBd.length ? `<div class="cs-day bd"><h5>🎂 ${sd.getMonth() + 1}월 ${sd.getDate()}일 생일</h5><div class="row">${selBd.map(({ c, i }) => `<button data-cal-open="${i}">${c.image ? `<img src="${esc(c.image)}" alt="" />` : ""}${escH(c.name)}</button>`).join("")}</div></div>` : ""}
-        ${selList ? `<div class="cs-day"><h5>${sd.getMonth() + 1}월 ${sd.getDate()}일 <small>게시물 ${selList.length}개 · 누르면 열려요</small></h5><div class="row">${selList.map(({ c, i }) => `<button data-cal-open="${i}">${c.image ? `<img src="${esc(c.image)}" alt="" />` : ""}${escH(c.name)}</button>`).join("")}</div></div>` : ""}
+        ${selBd.length ? `<div class="cs-day bd"><h5>🎂 ${sd.getMonth() + 1}월 ${sd.getDate()}일 생일</h5><div class="row">${selBd.map(({ c, i }) => `<button data-cal-open="${i}">${c.image ? `<img src="${esc(c.image)}" alt="" />` : ""}<span translate="no">${escH(c.name)}</span></button>`).join("")}</div></div>` : ""}
+        ${selList ? `<div class="cs-day"><h5>${sd.getMonth() + 1}월 ${sd.getDate()}일 <small>게시물 ${selList.length}개 · 누르면 열려요</small></h5><div class="row">${selList.map(({ c, i }) => `<button data-cal-open="${i}">${c.image ? `<img src="${esc(c.image)}" alt="" />` : ""}<span translate="no">${escH(c.name)}</span></button>`).join("")}</div></div>` : ""}
         <div class="cs-sec">✦ 공개 예정 <small>스포일러 · 이식 예정</small></div>
         <div class="cs-tl">
           ${up.map(({ c, i, kind }) => {
             if (kind === "port") {
               const dt = c.portDate ? toDay(c.portDate) : null, dd = dt ? Math.round((dt - today0) / 86400000) : null, wk = dt ? "일월화수목금토"[dt.getDay()] : "";
               return `<div class="cs-tg"><h4>${dt ? `${dt.getMonth() + 1}월 ${dt.getDate()}일 (${wk})` : "날짜 미정"} ${c.portTime ? `<small>${esc(c.portTime)}</small>` : ""}${dd !== null ? `<span class="cs-dd">${dd <= 0 ? "D-DAY" : "D-" + dd}</span>` : ""}</h4>
-                <div class="cs-sp port" data-cal-open="${i}" role="button">${c.image ? `<img src="${esc(c.image)}" alt="" />` : `<div class="ph"></div>`}<div><b>${escH(c.name)}</b><span>${ARW} ${c.portNote ? escH(c.portNote) : "이식 예정"}</span></div><span class="rib">이식 예정</span></div></div>`;
+                <div class="cs-sp port" data-cal-open="${i}" role="button">${c.image ? `<img src="${esc(c.image)}" alt="" />` : `<div class="ph"></div>`}<div><b><span translate="no">${escH(c.name)}</span></b><span>${ARW} ${c.portNote ? escH(c.portNote) : "이식 예정"}</span></div><span class="rib">이식 예정</span></div></div>`;
             }
             const dt = c.releaseDate ? toDay(c.releaseDate) : null;
             const dd = dt ? Math.round((dt - today0) / 86400000) : null;
             const wk = dt ? "일월화수목금토"[dt.getDay()] : "";
             return `<div class="cs-tg"><h4>${dt ? `${dt.getMonth() + 1}월 ${dt.getDate()}일 (${wk})` : "날짜 미정"} ${c.releaseTime ? `<small>${esc(c.releaseTime)}</small>` : ""}${dd !== null ? `<span class="cs-dd">${dd <= 0 ? "D-DAY" : "D-" + dd}</span>` : ""}</h4>
-              <div class="cs-sp">${c.image ? `<img src="${esc(c.image)}" alt="" />` : `<div class="ph"></div>`}<div><b>${escH(c.name)}</b><span>✦ ${dt ? `${c.releaseTime ? esc(c.releaseTime) + " " : ""}공개 예정` : "곧 공개"}</span></div><span class="rib">SPOILER</span></div></div>`;
+              <div class="cs-sp">${c.image ? `<img src="${esc(c.image)}" alt="" />` : `<div class="ph"></div>`}<div><b><span translate="no">${escH(c.name)}</span></b><span>✦ ${dt ? `${c.releaseTime ? esc(c.releaseTime) + " " : ""}공개 예정` : "곧 공개"}</span></div><span class="rib">SPOILER</span></div></div>`;
           }).join("")}
           <div class="cs-soon">COMING SOON……</div>
         </div>`;
@@ -2302,9 +2313,9 @@
       const sub = isSpoiler(c) ? "✦ 곧 공개될 캐릭터예요" : String(c.tagline || "").replace(/\*\*|__|~~|`/g, "").replace(/\{\{\s*user\s*\}\}/gi, "당신");
       const el = document.createElement("div"); el.className = "shr-wrap";
       el.innerHTML = `<div class="shr-dim" data-shr-x></div><div class="shr" role="dialog" aria-label="공유하기"><div class="shr-hdl"></div>
-        <div class="shr-top"><div><b class="shr-t">💜 ${escH(c.name)} 공유하기</b><div class="shr-s">카드 모양을 골라보세요 · 옆으로 밀어도 돼요</div></div>
+        <div class="shr-top"><div><b class="shr-t">💜 <span translate="no">${escH(c.name)}</span> 공유하기</b><div class="shr-s">카드 모양을 골라보세요 · 옆으로 밀어도 돼요</div></div>
           ${c.slug ? `<div class="shr-dots">${[1, 2, 3].map(n => `<button data-st="${n}" aria-label="${n}번 카드">${n}</button>`).join("")}</div>` : ""}</div>
-        <div class="shr-card">${c.slug ? `<div class="shr-slide" id="shrSlide">${[1, 2, 3].map(n => `<img src="${esc(imgOf(n))}" alt="" draggable="false" />`).join("")}</div>` : ""}<div class="shr-meta"><b>${escH(c.name)} · 하트 (@HEART)</b>${sub ? `<span>${escH(sub)}</span>` : ""}</div></div>
+        <div class="shr-card">${c.slug ? `<div class="shr-slide" id="shrSlide">${[1, 2, 3].map(n => `<img src="${esc(imgOf(n))}" alt="" draggable="false" />`).join("")}</div>` : ""}<div class="shr-meta"><b><span translate="no">${escH(c.name)}</span> · 하트 (@HEART)</b>${sub ? `<span>${escH(sub)}</span>` : ""}</div></div>
         ${c.slug ? `<div class="shr-side"><span>글자 위치</span><button data-side="l">◀ 왼쪽</button><button data-side="" class="on">오른쪽 ▶</button></div>` : ""}
         ${c.slug ? `<div class="shr-pg">${[1, 2, 3].map(n => `<i data-pg="${n}"></i>`).join("")}</div>` : ""}
         <div class="shr-btns"><button data-shr-x>닫기</button><button class="go" data-shr-copy>링크 복사하기</button></div></div>`;
@@ -2360,7 +2371,7 @@
         box.dataset.k = n;
         const bub = box.querySelector(".line-bub");
         bub.classList.remove("show"); void bub.offsetWidth;
-        bub.innerHTML = `<small>✦ ${escH(c.name)}</small>${fmtText(L[n])}`; bub.classList.add("show");
+        bub.innerHTML = `<small>✦ <span translate="no">${escH(c.name)}</span></small>${fmtText(L[n])}`; bub.classList.add("show");
         box.querySelector(".line-cnt").textContent = `${n + 1}/${L.length}`;
         return;
       }
@@ -2533,6 +2544,61 @@
           el.onclick = e => { if (e.target.closest("[data-x]")) { el.classList.remove("show"); setTimeout(() => el.remove(), 250); } };
         }
       };
+    })();
+    /* ---- 🌐 번역 안내: 맨 위 지구본 버튼 + 외국어 폰에만 한 번 뜨는 아래 띠 ----
+       버튼이 번역을 직접 켤 순 없어서(브라우저가 막아요) 쓰는 브라우저에 맞춰 누를 곳을 알려줘요 */
+    (function translateHelp() {
+      const btn = $("trBtn"); if (!btn) return;
+      const ua = navigator.userAgent;
+      const br = inAppBrowser ? "inapp" : isIOS ? (/CriOS/.test(ua) ? "iosChrome" : "iosSafari")
+        : /SamsungBrowser/.test(ua) ? "samsung" : /Android/.test(ua) ? "android"
+        : /Firefox\//.test(ua) ? "firefox" : (/Safari\//.test(ua) && !/Chrome|Chromium|Edg\//.test(ua)) ? "macSafari" : "desktop";
+      const BR = { inapp: "In-app", iosChrome: "iPhone Chrome", iosSafari: "iPhone Safari", samsung: "Samsung Internet", android: "Android Chrome", firefox: "Firefox", macSafari: "Mac Safari", desktop: "PC Chrome · Edge" };
+      const T = {
+        ko: { n: "한국어", t: "🌐 다른 언어로 보기", note: "브라우저 번역으로 페이지 전체를 바꿔 볼 수 있어요 · 캐릭터 이름은 그대로 남아요 💜", ok: "알겠어요", L: "원하는 언어",
+          s: { android: [["오른쪽 위", "⋮"], ["", "번역…", "을 눌러요"], ["", "원하는 언어", " 고르면 끝!"]], iosSafari: [["주소창 왼쪽", "가가"], ["", "번역", "을 눌러요"], ["", "원하는 언어", " 고르면 끝!"]], iosChrome: [["아래쪽", "⋯"], ["", "번역", "을 눌러요"]], samsung: [["아래쪽", "≡ 메뉴"], ["", "번역기", "를 눌러요"]], firefox: [["주소창의", "번역 아이콘"], ["", "원하는 언어", " 고르면 끝!"]], macSafari: [["주소창의", "번역 아이콘"], ["", "원하는 언어", " 고르면 끝!"]], desktop: [["화면 빈 곳에서", "오른쪽 클릭"], ["", "한국어로 번역", " 대신 원하는 언어로"]], inapp: [["앱 안 화면이라 번역이 안 돼요 ·", "⋯ / ⋮"], ["", "다른 브라우저로 열기", " 후 다시 눌러주세요"]] } },
+        en: { n: "English", t: "🌐 Translate this page", note: "Your browser can translate everything for free ✨ Character names stay as they are 💜", ok: "Got it", L: "English",
+          s: { android: [["Tap", "⋮", "at the top right"], ["Choose", "Translate…"], ["Pick", "English", "— done!"]], iosSafari: [["Tap", "aA", "in the address bar"], ["Choose", "Translate to English"]], iosChrome: [["Tap", "⋯", "at the bottom"], ["Choose", "Translate"]], samsung: [["Tap", "≡", "at the bottom"], ["Choose", "Translator"]], firefox: [["Click the", "translate icon", "in the address bar"], ["Pick", "English"]], macSafari: [["Click the", "translate icon", "in the address bar"], ["Choose", "Translate to English"]], desktop: [["", "Right-click", "anywhere on the page"], ["Choose", "Translate to English"]], inapp: [["This app's viewer can't translate ·", "⋯ / ⋮"], ["Choose", "Open in browser", "and tap 🌐 again"]] } },
+        ja: { n: "日本語", t: "🌐 このページを翻訳", note: "ブラウザの翻訳機能で全部読めます ✨ キャラ名はそのまま残ります 💜", ok: "OK", L: "日本語",
+          s: { android: [["右上の", "⋮", "をタップ"], ["", "翻訳…", "を選択"], ["", "日本語", "を選んで完了!"]], iosSafari: [["アドレスバーの", "ぁあ", "をタップ"], ["", "日本語に翻訳", "を選択"]], iosChrome: [["下の", "⋯", "をタップ"], ["", "翻訳", "を選択"]], samsung: [["下の", "≡", "をタップ"], ["", "翻訳", "を選択"]], firefox: [["アドレスバーの", "翻訳アイコン", "をクリック"], ["", "日本語", "を選択"]], macSafari: [["アドレスバーの", "翻訳アイコン", "をクリック"], ["", "日本語に翻訳", "を選択"]], desktop: [["ページ上で", "右クリック"], ["", "日本語に翻訳", "を選択"]], inapp: [["アプリ内では翻訳できません ·", "⋯ / ⋮"], ["", "ブラウザで開く", "→ もう一度 🌐"]] } },
+        zh: { n: "中文", t: "🌐 翻译此页面", note: "用浏览器自带的翻译就能看懂全部内容 ✨ 角色名会保持原样 💜", ok: "好的", L: "中文",
+          s: { android: [["点右上角", "⋮"], ["选择", "翻译…"], ["选", "中文", "就好啦!"]], iosSafari: [["点地址栏的", "大小"], ["选择", "翻译为中文"]], iosChrome: [["点底部", "⋯"], ["选择", "翻译"]], samsung: [["点底部", "≡"], ["选择", "翻译"]], firefox: [["点地址栏的", "翻译图标"], ["选", "中文"]], macSafari: [["点地址栏的", "翻译图标"], ["选择", "翻译为中文"]], desktop: [["在页面上", "点右键"], ["选择", "翻译成中文"]], inapp: [["应用内无法翻译 ·", "⋯ / ⋮"], ["选择", "在浏览器中打开", "再点 🌐"]] } },
+        es: { n: "Español", t: "🌐 Traducir esta página", note: "Tu navegador puede traducir todo gratis ✨ Los nombres de los personajes no cambian 💜", ok: "Entendido", L: "español",
+          s: { android: [["Toca", "⋮", "arriba a la derecha"], ["Elige", "Traducir…"], ["Elige", "español", "¡y listo!"]], iosSafari: [["Toca", "AA", "en la barra de dirección"], ["Elige", "Traducir al español"]], iosChrome: [["Toca", "⋯", "abajo"], ["Elige", "Traducir"]], samsung: [["Toca", "≡", "abajo"], ["Elige", "Traductor"]], firefox: [["Haz clic en el", "icono de traducir"], ["Elige", "español"]], macSafari: [["Haz clic en el", "icono de traducir"], ["Elige", "Traducir al español"]], desktop: [["", "Clic derecho", "en la página"], ["Elige", "Traducir al español"]], inapp: [["Aquí no se puede traducir ·", "⋯ / ⋮"], ["Elige", "Abrir en el navegador", "y vuelve a tocar 🌐"]] } }
+      };
+      const sys = (navigator.language || "en").slice(0, 2).toLowerCase();
+      const dev = T[sys] ? sys : "en";
+      const BAR = { en: ["This page is in Korean", "Read it in your language", "Translate"], ja: ["このページは韓国語です", "日本語で読めます", "翻訳する"], zh: ["此页面为韩语", "用你的语言阅读", "翻译"], es: ["Esta página está en coreano", "Léela en tu idioma", "Traducir"] };
+      function open(lang) {
+        let cur = lang || dev;
+        const el = document.createElement("div"); el.className = "shr-wrap";
+        const draw = () => {
+          const t = T[cur], steps = t.s[br] || t.s.desktop;
+          el.innerHTML = `<div class="shr-dim" data-x></div><div class="shr ins"><div class="shr-hdl"></div><b class="shr-t">${t.t}</b>
+            <div class="tr-lang">${Object.keys(T).map(k => `<button type="button" data-l="${k}" class="${k === cur ? "on" : ""}" translate="no">${T[k].n}</button>`).join("")}</div>
+            <div class="tr-note">${t.note} · <span translate="no">${BR[br]}</span></div>
+            ${steps.map(([a, b, c], k) => `<div class="ins-st" translate="no"><span>${k + 1}</span>${a ? a + " " : ""}<em>${b}</em>${c ? " " + c : ""}</div>`).join("")}
+            <div class="shr-btns"><button class="go" data-x style="flex:1" translate="no">${t.ok}</button></div></div>`;
+          if (el.isConnected) el.querySelector(".shr").style.transition = "none";
+        };
+        draw(); document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("show"));
+        el.onclick = e => {
+          const l = e.target.closest("[data-l]"); if (l) { cur = l.dataset.l; draw(); return; }
+          if (e.target.closest("[data-x]")) { el.classList.remove("show"); setTimeout(() => el.remove(), 250); }
+        };
+        document.addEventListener("keydown", function esc(e) { if (e.key === "Escape" && el.isConnected) { el.classList.remove("show"); setTimeout(() => el.remove(), 250); document.removeEventListener("keydown", esc); } });
+      }
+      btn.onclick = () => open();
+      // 외국어 폰에만 한 번: 아래 띠 (✕ 하거나 누르면 다시 안 떠요)
+      if (sys === "ko" || /[?&]preview/.test(location.search) || isMe) return;
+      try { if (localStorage.getItem("heart_tr_bar")) return; } catch { return; }
+      const b = BAR[dev] || BAR.en;
+      const bar = document.createElement("div"); bar.className = "tr-bar"; bar.setAttribute("translate", "no");
+      bar.innerHTML = `${btn.innerHTML}<div><b>${b[0]}</b><small>${b[1]}</small></div><button class="go">${b[2]}</button><button class="x" aria-label="close">✕</button>`;
+      const done = () => { try { localStorage.setItem("heart_tr_bar", "1"); } catch {} bar.classList.remove("show"); setTimeout(() => bar.remove(), 400); };
+      bar.querySelector(".go").onclick = () => { done(); open(); };
+      bar.querySelector(".x").onclick = done;
+      setTimeout(() => { document.body.appendChild(bar); requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add("show"))); }, 1800);
     })();
     async function toggleNotify(id) {
       if (pushSubs[id]) {   // 취소
