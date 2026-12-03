@@ -442,9 +442,9 @@ window.SITE_DATA = {
       "cardKey": "1vy5l3r",
       "birthday": "12-31",
       "port": true,
-      "portNote": "TEAPOT · 12월 4일",
-      "portDate": "2026-12-04",
-      "updatedAt": "2026-12-02T08:19:17.443Z",
+      "portNote": "TEAPOT · 12월 11일",
+      "portDate": "2026-12-11",
+      "updatedAt": "2026-12-03T03:25:13.601Z",
       "images": [
         "images/post-mwrzr4dyeaev-mx5uu9m2-2.webp",
         "images/post-mwrzr4dyeaev-mx5uu9m2-3.webp",
