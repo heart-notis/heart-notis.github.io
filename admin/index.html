@@ -58,12 +58,18 @@
     #hdrBadge { flex-shrink: 0; }
     .link-btn { font-size: .82rem; color: var(--accent); font-weight: 700; padding: 6px 10px; border-radius: 999px; }
     .link-btn:hover { background: var(--soft); }
+    .tools-pop { position: fixed; z-index: 60; background: #fff; border: 1px solid var(--line, #e6e1f5); border-radius: 16px; box-shadow: 0 12px 32px rgba(80,60,160,.18); padding: 6px; min-width: 210px; }
+    .tools-pop a { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 11px; color: inherit; text-decoration: none; font-size: .88rem; font-weight: 700; }
+    .tools-pop a:hover { background: var(--soft); }
+    .tools-pop a small { display: block; font-weight: 500; color: #8a85a0; font-size: .74rem; margin-top: 1px; }
+    .tools-pop a i { font-style: normal; font-size: 1.15rem; }
 
     .btn { border-radius: 999px; padding: 9px 18px; font-weight: 700; font-size: .88rem; transition: filter .15s, background .15s; white-space: nowrap; }
     .btn-sm { padding: 6px 12px; font-size: .76rem; }
     .h1-text { overflow: hidden; text-overflow: ellipsis; }
     .bottom-inner .status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
     @media (max-width: 480px) {
+      .tb-t { display: none; }
       .top-inner { gap: 4px; padding: 8px 10px; }
       .top-inner h1 { font-size: .92rem; }
       .top-inner .heart { width: 20px; height: 20px; }
@@ -532,6 +538,7 @@
         <svg class="heart" viewBox="0 0 24 24"><path fill="url(#hg)" d="M12 21.2s-8.6-5.2-10.4-10.6C.3 6.6 2.8 2.8 6.7 2.8c2.3 0 4.1 1.2 5.3 3.1 1.2-1.9 3-3.1 5.3-3.1 3.9 0 6.4 3.8 5.1 7.8C20.6 16 12 21.2 12 21.2z"/></svg>
         <h1><span class="h1-text">제작자 페이지</span><span id="hdrBadge" class="badge new hidden" style="margin-left:6px;cursor:pointer" title="안 읽은 메시지">💌 0</span></h1>
         <a class="link-btn" href="index.html" target="_blank" rel="noopener">사이트 보기 ↗</a>
+        <button class="link-btn" id="toolsBtn" aria-haspopup="true" title="도구">🧰<span class="tb-t"> 도구</span></button>
         <button class="link-btn" id="historyBtn">🕘 기록</button>
         <button class="link-btn hidden" id="appBtn">📱 앱으로</button>
         <button class="link-btn" id="settingsBtn">⚙️ 연결</button>
@@ -2933,6 +2940,30 @@
 
     /* ---------- 시작 ---------- */
     try { if (sessionStorage.getItem("heart_admin_ok") === "1") unlock(); } catch {}
-  </script>
+  
+    /* 🧰 자주 쓰는 바깥 도구 (새 탭으로 열려요) */
+    (() => {
+      const TOOLS = [
+        ["🖼️", "이미지 링크", "사진 올리고 주소 받기", "https://i.d4r4m.workers.dev/up/"],
+        ["🧽", "메타데이터 지우기", "사진 속 촬영 정보 지우기", "https://d4r4m.github.io/box/exif/"]
+      ];
+      const btn = document.getElementById("toolsBtn"); if (!btn) return;
+      let pop = null;
+      const close = () => { pop?.remove(); pop = null; };
+      btn.addEventListener("click", e => {
+        e.stopPropagation(); if (pop) return close();
+        pop = document.createElement("div"); pop.className = "tools-pop";
+        pop.innerHTML = TOOLS.map(([ic, n, d, u]) => `<a href="${u}" target="_blank" rel="noopener"><i>${ic}</i><span>${n} ↗<small>${d}</small></span></a>`).join("");
+        document.body.appendChild(pop);
+        const r = btn.getBoundingClientRect(), w = pop.offsetWidth;
+        pop.style.top = (r.bottom + 6) + "px";
+        pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
+        pop.addEventListener("click", ev => { if (ev.target.closest("a")) setTimeout(close, 50); });
+      });
+      document.addEventListener("click", e => { if (pop && !pop.contains(e.target)) close(); });
+      addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+      addEventListener("scroll", close, { passive: true });
+    })();
+</script>
 </body>
 </html>
