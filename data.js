@@ -8,6 +8,7 @@ window.SITE_DATA = {
     "TINGLE",
     "CAVEDUCK",
     "TIKITA",
+    "ZELLO",
     "합작"
   ],
   "profile": {
