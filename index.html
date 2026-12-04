@@ -1763,9 +1763,8 @@
     // 공지 NEW: 올린 지 24시간 안 (createdAt 이 없으면 날짜 기준 하루)
     const NEW_MS = 24 * 60 * 60 * 1000;
     function noticeTime(n) {
-      if (pubAt(n)) return pubAt(n);
-      const t = Date.parse(n.createdAt || "");
-      if (!isNaN(t)) return t;
+      const t = Date.parse(n.createdAt || "");   // 수정하면 createdAt 이 새로 찍혀서 다시 NEW
+      if (pubAt(n) || !isNaN(t)) return Math.max(pubAt(n) || 0, isNaN(t) ? 0 : t);
       const [y, m, d] = String(n.date || "").split("-").map(Number);
       return y ? new Date(y, (m || 1) - 1, d || 1).getTime() : 0;
     }

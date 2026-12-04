@@ -1898,6 +1898,7 @@
           <label class="f">제목 *<input type="text" id="n_title" value="${esc(item.title)}" /></label>
           <label class="f">날짜<input type="date" id="n_date" value="${esc(item.date)}" /></label>
           <label class="f">내용 <small>✍️ *기울기* · **두껍게**</small><textarea id="n_body" style="min-height:140px">${esc(item.body)}</textarea></label>
+          ${index >= 0 ? `<label class="check"><input type="checkbox" id="n_quiet" /> 🤫 조용히 수정 <small style="font-weight:400;color:var(--sub)">오타만 고칠 때 · 체크 안 하면 제목·내용을 고친 순간 오늘 날짜 + NEW 로 다시 떠요</small></label>` : ""}
           <label class="check"><input type="checkbox" id="n_pin" ${item.pinned ? "checked" : ""} /> 📌 공지 탭 맨 위에 고정</label>
           <label class="check"><input type="checkbox" id="n_onposts" ${item.onPosts ? "checked" : ""} /> 📣 게시물 탭 맨 위에도 띄우기</label>
           <label class="check"><input type="checkbox" id="n_sched" ${item.publishDate ? "checked" : ""} /> ⏰ 예약해서 올리기 <small style="font-weight:400;color:var(--sub)">정한 시간이 되면 사이트에 자동으로 나타나요 · 그 전엔 안 보여요</small></label>
@@ -1916,6 +1917,15 @@
         it.body = $("n_body").value.trim();
         it.pinned = $("n_pin").checked;
         it.onPosts = $("n_onposts").checked;
+        // ✏️ 제목·내용을 고치면 → 오늘 날짜 + 24시간 NEW (조용히 수정 체크하면 그대로)
+        if (edit.index >= 0) {
+          const old = data.notices[edit.index] || {};
+          const changed = old.title !== it.title || (old.body || "") !== it.body;
+          if (changed && !$("n_quiet")?.checked) {
+            if ($("n_date").value === (old.date || "")) it.date = today();
+            it.createdAt = new Date().toISOString(); it.editedAt = it.createdAt;
+          }
+        }
         if ($("n_sched").checked) {
           const pd = $("n_pubDate").value; if (!pd) { toast("예약 날짜를 골라주세요"); return; }
           it.publishDate = pd; it.date = pd; const pt = $("n_pubTime").value; if (pt) it.publishTime = pt; else delete it.publishTime;
