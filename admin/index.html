@@ -2460,7 +2460,10 @@
     const REPO = "heart-notis/heart-notis.github.io", BRANCH = "main";
     const TOKEN_KEY = "heart_gh_token";
     const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; } };
-    const setToken = t => { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch {} };
+    const setToken = t => { try { if (t) { localStorage.setItem(TOKEN_KEY, t); localStorage.setItem("heart_gh_saved", new Date().toISOString()); } else { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem("heart_gh_saved"); } } catch {} if (t) keepStorage(); };
+    // 🔒 폰이 저장 공간 정리할 때 토큰이 같이 지워지지 않게 "이 사이트 데이터는 지우지 마세요" 요청 (설치한 앱이면 보통 바로 허락돼요)
+    function keepStorage() { try { navigator.storage?.persist?.().then(ok => { try { localStorage.setItem("heart_gh_persist", ok ? "1" : "0"); } catch {} }); } catch {} }
+    if (getToken()) keepStorage();
     const toB64 = bytes => { let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
 
     async function gh(path, opts = {}) {
@@ -2905,11 +2908,12 @@
       let exp = ""; try { exp = localStorage.getItem("heart_gh_exp") || ""; } catch {}
       const expD = exp ? new Date(exp.replace(" UTC", "Z").replace(" ", "T")) : null;
       const expTxt = expD && !isNaN(expD) ? `${expD.getFullYear()}년 ${expD.getMonth() + 1}월 ${expD.getDate()}일` : "";
+      let savedTxt = "", persistTxt = ""; try { const sv = new Date(localStorage.getItem("heart_gh_saved") || ""); if (!isNaN(sv)) savedTxt = `${sv.getMonth() + 1}월 ${sv.getDate()}일`; const ps = localStorage.getItem("heart_gh_persist"); persistTxt = ps === "1" ? " · 🔒 지워지지 않게 보호 중" : ps === "0" ? " · ⚠️ 폰이 공간 정리할 때 지워질 수 있어요" : ""; } catch {}
       edit = { kind: "settings" };
       $("editor").innerHTML = `
         <div class="ed-top"><h3>GitHub 연결</h3><button class="icon" data-close aria-label="닫기">${I.x}</button></div>
         <div class="ed-body">
-          ${needToken ? `<div class="banner" style="margin:0"><span>${has ? "" : "이 브라우저에는 저장된 토큰이 없어요. "}바로 올리려면 GitHub 열쇠(토큰)를 넣어주세요.</span></div>` : ""}
+          ${needToken ? `<div class="banner" style="margin:0"><span>${reason && has ? esc(reason) + " " : has ? "" : "이 브라우저에는 저장된 토큰이 없어요 (폰이 사이트 데이터를 지웠거나 다른 브라우저예요). "}바로 올리려면 GitHub 열쇠(토큰)를 넣어주세요.</span></div>` : ""}
           ${reason ? `<div class="banner" style="margin:0"><span>⚠️ ${esc(reason)}</span></div>` : ""}
           <div class="hint" style="line-height:1.7">
             1. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">GitHub 토큰 만들기 ↗</a><br/>
@@ -2920,7 +2924,7 @@
           <label class="f">GitHub 토큰 <small>이 브라우저에만 저장돼요. 다른 사람에게 보여주지 마세요.</small>
             <input type="password" id="tokenInput" placeholder="${has ? "저장된 토큰이 있어요 (바꾸려면 새로 붙여넣기)" : "github_pat_로 시작해요"}" autocomplete="off" />
           </label>
-          <div class="hint" id="tokenStatus">${has ? `✅ 토큰이 저장돼 있어요${expTxt ? ` · <b>${expTxt}</b>까지 쓸 수 있어요` : ""}` : "아직 토큰이 없어요"}</div>
+          <div class="hint" id="tokenStatus">${has ? `✅ 토큰이 저장돼 있어요${expTxt ? ` · <b>${expTxt}</b>까지 쓸 수 있어요` : ""}${savedTxt ? ` · ${savedTxt}에 저장` : ""}${persistTxt}` : "아직 토큰이 없어요"}</div>
           <div class="hint">💡 토큰 만들 때 <b>Expiration</b>을 길게(예: 1년, 또는 Custom) 고르면 자주 안 바꿔도 돼요.</div>
           <hr style="border:none;border-top:1px solid var(--line)" />
           <div class="hint">예비용: GitHub 연결 없이 업데이트 파일(zip)로 받아서 Claude에게 보낼 수도 있어요.</div>
