@@ -18,12 +18,12 @@ window.SITE_DATA = {
     "avatar": "images/profile-mwrt2j4d.jpg",
     "avatarSmall": "images/profile-sm-mwrt2j4d.jpg",
     "avatarPosition": "center",
-    "banner": "images/header-mwt7w1ef.webp",
+    "banner": "images/header-mxdb73w2.webp",
     "bannerPosition": "center",
     "share": {
       "title": "하트 (@HEART)",
       "desc": "이식 요청, 문의는 홈페이지로 메시지 남겨주세요 💙",
-      "image": "images/og-mwt7w1ef.jpg",
+      "image": "images/og-mxdb73w2.jpg",
       "auto": true
     }
   },
