@@ -70,7 +70,9 @@ window.SITE_DATA = {
       "wm": true,
       "birthday": "02-15",
       "createdAt": "2026-12-07T09:31:05.361Z",
-      "links": {},
+      "links": {
+        "POSTYPE": "https://posty.pe/phtno01jd"
+      },
       "spoiler": true,
       "noPort": true,
       "noPortUntil": "2027-03-15",
@@ -79,7 +81,8 @@ window.SITE_DATA = {
       "releaseTime": "22:00",
       "theme": "home",
       "slug": "26",
-      "cardKey": "18p914s"
+      "cardKey": "10fpbb",
+      "updatedAt": "2026-12-07T13:17:28.786Z"
     },
     {
       "id": "mwvk7bdxh5u0",
