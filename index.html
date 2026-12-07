@@ -1125,7 +1125,7 @@
     html.dark .song { background: linear-gradient(120deg, #2c2645, #1f3040); color: #eceaf5; }
     html.dark .song .sg-p { background: #3a3358; color: #d6caff; }
     .np-tag { margin-left: auto; display: inline-flex; align-items: center; gap: 3px; padding: 2px 9px; border-radius: 999px; font-size: .7rem; font-weight: 800; background: linear-gradient(120deg, #ffe9ee, #f6eefe); color: #c0485a; border: 1px solid #f4c7d1; white-space: nowrap; }
-    .t-title:has(.np-tag) > span:not(.np-tag) { margin-left: 6px; }
+    .t-title:has(.np-tag) > span:not(.np-tag):not(:first-child) { margin-left: 6px; }
     .np-line { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px; padding: 8px 12px; border-radius: 12px; background: linear-gradient(120deg, #fff0f3, #f7f1fe); border: 1px solid #f4cfd8; font-size: .82rem; color: #b04255; font-weight: 700; line-height: 1.4; }
     .np-line span { flex: 1; min-width: 0; } .np-line em { font-style: normal; flex-shrink: 0; font-size: .72rem; color: #a48a95; font-weight: 600; }
     html.dark .np-tag { background: linear-gradient(120deg, #3a1d26, #2b2140); border-color: #5c2c3a; color: #f39aab; }
