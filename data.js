@@ -29,6 +29,16 @@ window.SITE_DATA = {
   },
   "notices": [
     {
+      "id": "mxf63bhjbcov",
+      "title": "위프 WHIF 플랫폼 제작 중지 공지 ♥",
+      "date": "2026-12-09",
+      "pinned": true,
+      "body": "이후로 **위프**에서의 제작을 중단할 예정입니다. **합작** 태그를 달고있는 캐릭터를 제외한 **모든** 캐릭터를 내릴 예정이며 **위프 프로듀스 59 수상작**인 송재현도 문의 후 내릴 수 있다면 내릴 예정입니다.\n\n이식 요청 캐릭터가 있다면 메시지에 편하게 남겨주세요. ♥",
+      "createdAt": "2026-12-08T20:45:52.767Z",
+      "onPosts": true,
+      "editedAt": "2026-12-08T20:45:52.767Z"
+    },
+    {
       "id": "mwzpj2id7cn8",
       "title": "♥ 작품 업로드 일정",
       "date": "2026-12-08",
@@ -37,14 +47,6 @@ window.SITE_DATA = {
       "createdAt": "2026-12-08T06:57:25.719Z",
       "editedAt": "2026-12-08T06:57:25.719Z",
       "onPosts": true
-    },
-    {
-      "id": "mwrle0z9yili",
-      "title": "제작 캐릭터 홈페이지 업데이트 중♥",
-      "date": "2026-11-22",
-      "pinned": true,
-      "body": "천천히 진행하고 있습니다. (ㅅ•᎑•*)♥",
-      "onPosts": false
     }
   ],
   "posts": [
