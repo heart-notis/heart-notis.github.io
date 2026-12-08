@@ -85,6 +85,130 @@ window.SITE_DATA = {
       "updatedAt": "2026-12-07T13:17:28.786Z"
     },
     {
+      "id": "mwrpnjsa3wrf",
+      "name": "한세빈",
+      "world": "늘봄 셰어하우스",
+      "tagline": "웃고 넘기면 편한데, 그러기 싫어졌어요.",
+      "tags": [
+        "POSTYPE"
+      ],
+      "image": "images/post-mwrpnjsa3wrf-mwt41224.webp",
+      "adult": true,
+      "likes": 125,
+      "rts": 36,
+      "date": "2026-11-22",
+      "description": "**#오메가버스 #셰어하우스 #우성오메가 #브랫**\n\n쉽게 친해지지만 깊이 마음을 내주는 건 느리다. 평소에는 먼저 다가가 거리낌 없이 장난치면서도 누군가 정말 소중해지면 오히려 말과 행동을 고르게 된다.\n\n중형 단행본 출판사 ‘페이지온’ 편집부 4년 차. 에세이 · 라이프스타일 분야를 담당하며 출간 직전에는 야근이 잦다.\n\n✨ 늘봄 셰어하우스 관련 캐릭터는 27년 봄까지 이식이 불가능합니다.",
+      "greeting": "",
+      "link": "",
+      "links": {
+        "POSTYPE": "https://posty.pe/phc9b17yd"
+      },
+      "previewPos": 29,
+      "previewX": 50,
+      "previewZoom": 1,
+      "theme": "home",
+      "wm": true,
+      "slug": "10",
+      "cardKey": "nbxyoe",
+      "noPort": true,
+      "noPortUntil": "2027-03-15",
+      "noPortReason": "포스타입 공모전 규정"
+    },
+    {
+      "id": "mwrpmrvpy9l0",
+      "name": "강태승",
+      "world": "늘봄 셰어하우스",
+      "tagline": "히트나 러트로 곤란해지면, 저를 부르세요.",
+      "tags": [
+        "POSTYPE"
+      ],
+      "image": "images/post-mwrpmrvpy9l0-mwt41224.webp",
+      "adult": true,
+      "likes": 849,
+      "rts": 106,
+      "date": "2026-11-22",
+      "description": "**#오메가버스 #셰어하우스 #극우성알파 #스위치**\n\n겉보기에는 생활력 좋고 사람 좋은 평범한 집주인.\n다만 생각보다 성적으로 개방적이고 경험이 많은 편.\n\n✨ 포스타입 공모전 우수상 수상 캐릭터로 늘봄 셰어하우스 관련 캐릭터는 27년 봄까지 이식이 불가능합니다.",
+      "greeting": "",
+      "link": "",
+      "links": {
+        "POSTYPE": "https://posty.pe/phos71v8d"
+      },
+      "previewPos": 33,
+      "previewX": 50,
+      "previewZoom": 1,
+      "theme": "home",
+      "wm": true,
+      "slug": "9",
+      "cardKey": "3vqk5m",
+      "noPort": true,
+      "noPortUntil": "2027-03-15",
+      "noPortReason": "포스타입 공모전 규정",
+      "contest": true,
+      "contestName": "POSTYPE 제6회 캐릭터톡 공모전",
+      "contestResult": "우수상 수상",
+      "updatedAt": "2026-11-25T07:53:13.360Z"
+    },
+    {
+      "id": "mwrpqewk3sy6",
+      "name": "🔞 늘봄 셰어하우스",
+      "world": "늘봄 셰어하우스",
+      "tagline": "🔞 {{user}}, 빼지 말고 이쪽으로 와.",
+      "tags": [
+        "POSTYPE"
+      ],
+      "image": "images/post-mwrpqewk3sy6-mwt41224.webp",
+      "adult": true,
+      "likes": 144,
+      "rts": 50,
+      "date": "2026-11-22",
+      "description": "**#오메가버스 #셰어하우스 #다인물**\n\n서울의 조용한 주택가에 자리한 오래된 2층 단독주택형 셰어하우스. 약 20년 전부터 부모님이 운영했으며 아버지가 허리를 다친 뒤, 지금으로부터 1년 전 강태승이 물려받았다.\n\n알파 · 베타 · 오메가 모두 입주 가능.\n형질과 관련된 가장 중요한 규칙은 단 하나,\n히트와 러트는 스스로 관리할 것.\n\n✨ 늘봄 셰어하우스 관련 캐릭터는 27년 봄까지 이식이 불가능합니다.",
+      "greeting": "",
+      "link": "",
+      "links": {
+        "POSTYPE": "https://posty.pe/phcsqfrjd"
+      },
+      "previewPos": 25,
+      "previewX": 50,
+      "previewZoom": 1,
+      "theme": "home",
+      "wm": true,
+      "slug": "8",
+      "cardKey": "bquzr4",
+      "noPort": true,
+      "noPortUntil": "2027-03-15",
+      "noPortReason": "포스타입 공모전 규정"
+    },
+    {
+      "id": "mwrpoipi2f62",
+      "name": "🏡 늘봄 셰어하우스",
+      "world": "늘봄 셰어하우스",
+      "tagline": "🏡 혼자 거기 있지 말고, 얼른 이리로 오세요.",
+      "tags": [
+        "POSTYPE"
+      ],
+      "image": "images/post-mwrpoipi2f62-mwt41224.webp",
+      "adult": true,
+      "likes": 465,
+      "rts": 52,
+      "date": "2026-11-22",
+      "description": "**#오메가버스 #셰어하우스 #다인물**\n\n서울의 조용한 주택가에 자리한 오래된 2층 단독주택형 셰어하우스. 약 20년 전부터 부모님이 운영했으며 아버지가 허리를 다친 뒤, 지금으로부터 1년 전 강태승이 물려받았다.\n\n알파 · 베타 · 오메가 모두 입주 가능.\n형질과 관련된 가장 중요한 규칙은 단 하나,\n히트와 러트는 스스로 관리할 것.\n\n✨ 늘봄 셰어하우스 관련 캐릭터는 27년 봄까지 이식이 불가능합니다.",
+      "greeting": "",
+      "link": "",
+      "links": {
+        "POSTYPE": "https://posty.pe/phf69mmdd"
+      },
+      "previewPos": 54,
+      "previewX": 50,
+      "previewZoom": 1,
+      "theme": "home",
+      "wm": true,
+      "slug": "7",
+      "cardKey": "1a62fd5",
+      "noPort": true,
+      "noPortUntil": "2027-03-15",
+      "noPortReason": "포스타입 공모전 규정"
+    },
+    {
       "id": "mwvk7bdxh5u0",
       "name": "차해온",
       "world": "크리스마스에는 고백을",
@@ -526,130 +650,6 @@ window.SITE_DATA = {
       "birthday": "08-15",
       "slug": "11",
       "cardKey": "1axts0k"
-    },
-    {
-      "id": "mwrpnjsa3wrf",
-      "name": "한세빈",
-      "world": "늘봄 셰어하우스",
-      "tagline": "웃고 넘기면 편한데, 그러기 싫어졌어요.",
-      "tags": [
-        "POSTYPE"
-      ],
-      "image": "images/post-mwrpnjsa3wrf-mwt41224.webp",
-      "adult": true,
-      "likes": 125,
-      "rts": 36,
-      "date": "2026-11-22",
-      "description": "**#오메가버스 #셰어하우스 #우성오메가 #브랫**\n\n쉽게 친해지지만 깊이 마음을 내주는 건 느리다. 평소에는 먼저 다가가 거리낌 없이 장난치면서도 누군가 정말 소중해지면 오히려 말과 행동을 고르게 된다.\n\n중형 단행본 출판사 ‘페이지온’ 편집부 4년 차. 에세이 · 라이프스타일 분야를 담당하며 출간 직전에는 야근이 잦다.\n\n✨ 늘봄 셰어하우스 관련 캐릭터는 27년 봄까지 이식이 불가능합니다.",
-      "greeting": "",
-      "link": "",
-      "links": {
-        "POSTYPE": "https://posty.pe/phc9b17yd"
-      },
-      "previewPos": 29,
-      "previewX": 50,
-      "previewZoom": 1,
-      "theme": "home",
-      "wm": true,
-      "slug": "10",
-      "cardKey": "nbxyoe",
-      "noPort": true,
-      "noPortUntil": "2027-03-15",
-      "noPortReason": "포스타입 공모전 규정"
-    },
-    {
-      "id": "mwrpmrvpy9l0",
-      "name": "강태승",
-      "world": "늘봄 셰어하우스",
-      "tagline": "히트나 러트로 곤란해지면, 저를 부르세요.",
-      "tags": [
-        "POSTYPE"
-      ],
-      "image": "images/post-mwrpmrvpy9l0-mwt41224.webp",
-      "adult": true,
-      "likes": 849,
-      "rts": 106,
-      "date": "2026-11-22",
-      "description": "**#오메가버스 #셰어하우스 #극우성알파 #스위치**\n\n겉보기에는 생활력 좋고 사람 좋은 평범한 집주인.\n다만 생각보다 성적으로 개방적이고 경험이 많은 편.\n\n✨ 포스타입 공모전 우수상 수상 캐릭터로 늘봄 셰어하우스 관련 캐릭터는 27년 봄까지 이식이 불가능합니다.",
-      "greeting": "",
-      "link": "",
-      "links": {
-        "POSTYPE": "https://posty.pe/phos71v8d"
-      },
-      "previewPos": 33,
-      "previewX": 50,
-      "previewZoom": 1,
-      "theme": "home",
-      "wm": true,
-      "slug": "9",
-      "cardKey": "3vqk5m",
-      "noPort": true,
-      "noPortUntil": "2027-03-15",
-      "noPortReason": "포스타입 공모전 규정",
-      "contest": true,
-      "contestName": "POSTYPE 제6회 캐릭터톡 공모전",
-      "contestResult": "우수상 수상",
-      "updatedAt": "2026-11-25T07:53:13.360Z"
-    },
-    {
-      "id": "mwrpqewk3sy6",
-      "name": "🔞 늘봄 셰어하우스",
-      "world": "늘봄 셰어하우스",
-      "tagline": "🔞 {{user}}, 빼지 말고 이쪽으로 와.",
-      "tags": [
-        "POSTYPE"
-      ],
-      "image": "images/post-mwrpqewk3sy6-mwt41224.webp",
-      "adult": true,
-      "likes": 144,
-      "rts": 50,
-      "date": "2026-11-22",
-      "description": "**#오메가버스 #셰어하우스 #다인물**\n\n서울의 조용한 주택가에 자리한 오래된 2층 단독주택형 셰어하우스. 약 20년 전부터 부모님이 운영했으며 아버지가 허리를 다친 뒤, 지금으로부터 1년 전 강태승이 물려받았다.\n\n알파 · 베타 · 오메가 모두 입주 가능.\n형질과 관련된 가장 중요한 규칙은 단 하나,\n히트와 러트는 스스로 관리할 것.\n\n✨ 늘봄 셰어하우스 관련 캐릭터는 27년 봄까지 이식이 불가능합니다.",
-      "greeting": "",
-      "link": "",
-      "links": {
-        "POSTYPE": "https://posty.pe/phcsqfrjd"
-      },
-      "previewPos": 25,
-      "previewX": 50,
-      "previewZoom": 1,
-      "theme": "home",
-      "wm": true,
-      "slug": "8",
-      "cardKey": "bquzr4",
-      "noPort": true,
-      "noPortUntil": "2027-03-15",
-      "noPortReason": "포스타입 공모전 규정"
-    },
-    {
-      "id": "mwrpoipi2f62",
-      "name": "🏡 늘봄 셰어하우스",
-      "world": "늘봄 셰어하우스",
-      "tagline": "🏡 혼자 거기 있지 말고, 얼른 이리로 오세요.",
-      "tags": [
-        "POSTYPE"
-      ],
-      "image": "images/post-mwrpoipi2f62-mwt41224.webp",
-      "adult": true,
-      "likes": 465,
-      "rts": 52,
-      "date": "2026-11-22",
-      "description": "**#오메가버스 #셰어하우스 #다인물**\n\n서울의 조용한 주택가에 자리한 오래된 2층 단독주택형 셰어하우스. 약 20년 전부터 부모님이 운영했으며 아버지가 허리를 다친 뒤, 지금으로부터 1년 전 강태승이 물려받았다.\n\n알파 · 베타 · 오메가 모두 입주 가능.\n형질과 관련된 가장 중요한 규칙은 단 하나,\n히트와 러트는 스스로 관리할 것.\n\n✨ 늘봄 셰어하우스 관련 캐릭터는 27년 봄까지 이식이 불가능합니다.",
-      "greeting": "",
-      "link": "",
-      "links": {
-        "POSTYPE": "https://posty.pe/phf69mmdd"
-      },
-      "previewPos": 54,
-      "previewX": 50,
-      "previewZoom": 1,
-      "theme": "home",
-      "wm": true,
-      "slug": "7",
-      "cardKey": "1a62fd5",
-      "noPort": true,
-      "noPortUntil": "2027-03-15",
-      "noPortReason": "포스타입 공모전 규정"
     },
     {
       "id": "mwrpfr95ttut",
