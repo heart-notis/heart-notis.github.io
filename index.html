@@ -1963,9 +1963,10 @@
       // 고정 공지 아래: 스포일러(공개 빠른 순) → 이식 예정(이식 빠른 순) → 생일 → 나머지
       // ✦ 공개된 스포일러는 공개 후 24시간만 위로 → 그 뒤엔 제작자가 정한 순서 그대로
       const justReleased = c => isReleased(c) && Date.now() - releaseAt(c) < 86400000;
-      const rank = c => isSpoiler(c) ? -3 : isPort(c) ? -2 : isBday(c) ? -1 : justReleased(c) ? 0 : 2;
+      // 고정 공지 바로 아래: 방금 공개된 스포일러(24시간) → 공개 전 스포일러 → 이식 예정 → 오늘 생일 → 나머지(제작자 순서)
+      const rank = c => justReleased(c) ? -4 : isSpoiler(c) ? -3 : isPort(c) ? -2 : isBday(c) ? -1 : 2;
       const soon = (c, t) => { const v = t(c); return v == null || isNaN(v) ? Infinity : v; };
-      list.sort((a, b) => rank(a.c) - rank(b.c) || (rank(a.c) === -3 ? soon(a.c, releaseAt) - soon(b.c, releaseAt) : rank(a.c) === -2 ? soon(a.c, portAt) - soon(b.c, portAt) : rank(a.c) === 0 ? releaseAt(b.c) - releaseAt(a.c) : 0));
+      list.sort((a, b) => rank(a.c) - rank(b.c) || (rank(a.c) === -3 ? soon(a.c, releaseAt) - soon(b.c, releaseAt) : rank(a.c) === -2 ? soon(a.c, portAt) - soon(b.c, portAt) : rank(a.c) === -4 ? releaseAt(b.c) - releaseAt(a.c) : 0));
       // 공지 중 "게시물 상단에 띄우기"를 체크한 것은 게시물 탭 맨 위에 (검색 중엔 숨김)
       const topNotices = !searchOpen && activeTag === "전체" ? notices.filter(n => n.onPosts).map(n => noticeTweet(n, true)).join("") : "";
       const head = searchOpen && q ? `<p class="srch-count">검색 결과 <b>${list.length}</b>개</p>` : "";
