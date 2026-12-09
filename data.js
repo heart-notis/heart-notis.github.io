@@ -2,7 +2,6 @@
 window.SITE_DATA = {
   "tags": [
     "TEAPOT",
-    "WHIF",
     "POSTYPE",
     "BLOOM",
     "TINGLE",
@@ -266,7 +265,6 @@ window.SITE_DATA = {
       "world": "SIGNAL",
       "tagline": "너무 진심이 되지는 말아요, 서로 부담스럽잖아.",
       "tags": [
-        "WHIF",
         "BLOOM",
         "합작"
       ],
@@ -448,7 +446,8 @@ window.SITE_DATA = {
       },
       "wm": true,
       "slug": "18",
-      "cardKey": "azsgio"
+      "cardKey": "azsgio",
+      "hidden": true
     },
     {
       "id": "mwso3ed29b5n",
@@ -474,7 +473,8 @@ window.SITE_DATA = {
       },
       "wm": true,
       "slug": "17",
-      "cardKey": "7d8oqa"
+      "cardKey": "7d8oqa",
+      "hidden": true
     },
     {
       "id": "mwso3tm7vxda",
@@ -500,7 +500,8 @@ window.SITE_DATA = {
       },
       "wm": true,
       "slug": "16",
-      "cardKey": "ubll02"
+      "cardKey": "ubll02",
+      "hidden": true
     },
     {
       "id": "mwso42vhuaf6",
@@ -508,7 +509,6 @@ window.SITE_DATA = {
       "world": "심야 특수 심부름센터",
       "tagline": "……너무 멀리 떨어지지 마세요.",
       "tags": [
-        "WHIF",
         "합작"
       ],
       "image": "images/post-mwso42vhuaf6-mwt41224.webp",
@@ -577,7 +577,8 @@ window.SITE_DATA = {
       "wm": true,
       "birthday": "10-14",
       "slug": "13",
-      "cardKey": "5w0cr"
+      "cardKey": "5w0cr",
+      "hidden": true
     },
     {
       "id": "mwrzr4dyeaev",
@@ -585,7 +586,6 @@ window.SITE_DATA = {
       "world": "😈인외판타지 | 이그노어",
       "tagline": "마침 배고팠는데, 잘 먹을게요♥",
       "tags": [
-        "WHIF",
         "TINGLE",
         "합작"
       ],
@@ -630,7 +630,6 @@ window.SITE_DATA = {
       "tagline": "나를 위해 남친 대행을 하겠다는 대기업 본부장 남사친.",
       "tags": [
         "TEAPOT",
-        "WHIF",
         "POSTYPE",
         "BLOOM"
       ],
@@ -681,7 +680,8 @@ window.SITE_DATA = {
       "wm": true,
       "birthday": "12-24",
       "slug": "6",
-      "cardKey": "49usj2"
+      "cardKey": "49usj2",
+      "hidden": true
     },
     {
       "id": "mwrpenxf93yt",
@@ -689,7 +689,6 @@ window.SITE_DATA = {
       "world": "《 S.A.G.A. 》",
       "tagline": "나를 콕 집어 가이딩을 요구하는 그 센티넬.",
       "tags": [
-        "WHIF",
         "TINGLE"
       ],
       "image": "images/post-mwrpenxf93yt-mwt41224.webp",
@@ -737,7 +736,8 @@ window.SITE_DATA = {
       "theme": "fire",
       "wm": true,
       "slug": "4",
-      "cardKey": "pa8sxy"
+      "cardKey": "pa8sxy",
+      "hidden": true
     },
     {
       "id": "mwrmeo1x9fr6",
@@ -745,7 +745,6 @@ window.SITE_DATA = {
       "world": "중앙소방서 구조대 2팀",
       "tagline": "과거를 놓지 못하는 그 팀장님.",
       "tags": [
-        "WHIF",
         "TINGLE"
       ],
       "image": "images/post-mwrmeo1x9fr6-mwt41224.webp",
@@ -780,7 +779,6 @@ window.SITE_DATA = {
       "world": "중앙소방서 구조대 2팀",
       "tagline": "내게 거침없이 다가오는 그 소방관.",
       "tags": [
-        "WHIF",
         "TINGLE"
       ],
       "image": "images/post-mwrmb1hcvuhk-mwt41224.webp",
@@ -816,7 +814,6 @@ window.SITE_DATA = {
       "tagline": "7년째 한결같은 내 남자친구.",
       "tags": [
         "TEAPOT",
-        "WHIF",
         "TINGLE",
         "TIKITA"
       ],
