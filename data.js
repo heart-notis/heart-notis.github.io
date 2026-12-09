@@ -24,7 +24,9 @@ window.SITE_DATA = {
       "desc": "이식 요청, 문의는 홈페이지로 메시지 남겨주세요 💙",
       "image": "images/og-mxfn5p4x.jpg",
       "auto": true
-    }
+    },
+    "status": "위프 캐릭터 타 플랫폼 이식+비공개 처리 중.",
+    "statusAt": "2026-12-09T15:20:51.329Z"
   },
   "notices": [
     {
