@@ -30,12 +30,12 @@ window.SITE_DATA = {
     {
       "id": "mxf63bhjbcov",
       "title": "위프 WHIF 플랫폼 제작 중지 공지 ♥",
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "pinned": true,
-      "body": "이후로 **위프**에서의 제작을 중단할 예정입니다. **합작** 태그를 달고있는 캐릭터를 제외한 **모든** 캐릭터를 내릴 예정이며 **위프 프로듀스 59 수상작**인 송재현도 문의 후 내릴 수 있다면 내릴 예정입니다.\n\n이식 요청 캐릭터가 있다면 메시지에 편하게 남겨주세요. ♥",
-      "createdAt": "2026-12-08T20:45:52.767Z",
+      "body": "이후로 **위프**에서의 제작을 중단할 예정입니다. **합작** 태그를 달고있는 캐릭터를 제외한 **모든** 캐릭터를 내릴 예정이며 **위프 프로듀스 59 수상작**인 송재현도 비공개 캐릭터에 포함됩니다.\n\n이식 요청 캐릭터가 있다면 메시지에 편하게 남겨주세요. ♥",
+      "createdAt": "2026-12-09T15:19:31.836Z",
       "onPosts": true,
-      "editedAt": "2026-12-08T20:45:52.767Z"
+      "editedAt": "2026-12-09T15:19:31.836Z"
     },
     {
       "id": "mwzpj2id7cn8",
@@ -447,7 +447,6 @@ window.SITE_DATA = {
       },
       "wm": true,
       "slug": "18",
-      "cardKey": "azsgio",
       "hidden": true
     },
     {
@@ -474,7 +473,6 @@ window.SITE_DATA = {
       },
       "wm": true,
       "slug": "17",
-      "cardKey": "7d8oqa",
       "hidden": true
     },
     {
@@ -501,7 +499,6 @@ window.SITE_DATA = {
       },
       "wm": true,
       "slug": "16",
-      "cardKey": "ubll02",
       "hidden": true
     },
     {
@@ -579,7 +576,6 @@ window.SITE_DATA = {
       "wm": true,
       "birthday": "10-14",
       "slug": "13",
-      "cardKey": "5w0cr",
       "hidden": true
     },
     {
@@ -683,7 +679,6 @@ window.SITE_DATA = {
       "wm": true,
       "birthday": "12-24",
       "slug": "6",
-      "cardKey": "49usj2",
       "hidden": true
     },
     {
@@ -739,7 +734,6 @@ window.SITE_DATA = {
       "theme": "fire",
       "wm": true,
       "slug": "4",
-      "cardKey": "pa8sxy",
       "hidden": true
     },
     {
