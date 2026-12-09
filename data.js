@@ -265,6 +265,7 @@ window.SITE_DATA = {
       "world": "SIGNAL",
       "tagline": "너무 진심이 되지는 말아요, 서로 부담스럽잖아.",
       "tags": [
+        "WHIF",
         "BLOOM",
         "합작"
       ],
@@ -509,6 +510,7 @@ window.SITE_DATA = {
       "world": "심야 특수 심부름센터",
       "tagline": "……너무 멀리 떨어지지 마세요.",
       "tags": [
+        "WHIF",
         "합작"
       ],
       "image": "images/post-mwso42vhuaf6-mwt41224.webp",
@@ -586,6 +588,7 @@ window.SITE_DATA = {
       "world": "😈인외판타지 | 이그노어",
       "tagline": "마침 배고팠는데, 잘 먹을게요♥",
       "tags": [
+        "WHIF",
         "TINGLE",
         "합작"
       ],
