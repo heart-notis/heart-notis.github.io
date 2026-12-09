@@ -15,15 +15,15 @@ window.SITE_DATA = {
     "bio": "✦ 티팟을 메인으로 천천히 제작하고 있습니다.\n이식 요청은 하단의 메시지 탭으로 전송해주세요. ✨\n\n늘 감사하고, 사랑합니다. (ㅅ•᎑•*)♥",
     "link": "https://teapotchat.com/user/VupRUNb9tKg4J0TQloxDpw1Ze7x1",
     "linkLabel": "티팟♥",
-    "avatar": "images/profile-mwrt2j4d.jpg",
-    "avatarSmall": "images/profile-sm-mwrt2j4d.jpg",
+    "avatar": "images/profile-mxfn5p4x.webp",
+    "avatarSmall": "images/profile-sm-mxfn5p4x.webp",
     "avatarPosition": "center",
     "banner": "images/header-mxdb73w2.webp",
     "bannerPosition": "center",
     "share": {
       "title": "하트 (@HEART)",
       "desc": "이식 요청, 문의는 홈페이지로 메시지 남겨주세요 💙",
-      "image": "images/og-mxdb73w2.jpg",
+      "image": "images/og-mxfn5p4x.jpg",
       "auto": true
     }
   },
