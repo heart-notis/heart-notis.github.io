@@ -1881,14 +1881,11 @@
 
     /* ---- 💬 공개 답장 모아보기 ---- */
     const QA_CAT = { port: ARW + " 이식 요청", ask: "❓ 문의", cheer: "💜 응원", etc: "📝 후기" };
-    // ✦ 24시간 안에 단 공개 답장은 NEW · 메시지 탭에 점 (탭 열면 꺼져요)
+    // ✦ 24시간 안에 단 공개 답장은 NEW · 메시지 탭에도 24시간 점
     const isNewQa = q => { const t = Date.parse(q.aAt || ""); return !isNaN(t) && Date.now() - t < 86400000; };
-    function qaDot() {
+    function qaDot() {   // 24시간 안에 단 공개 답장이 있으면 탭을 열어도 계속 점 (공지 탭이랑 똑같이)
       const el = $("newQa"); if (!el || !qaCache) return;
-      const latest = qaCache.filter(isNewQa).map(q => q.aAt).sort().pop() || "";
-      let seen = ""; try { seen = localStorage.getItem("heart_qa_seen") || ""; } catch {}
-      el.classList.toggle("hidden", !latest || latest <= seen || view === "message");
-      if (latest && view === "message") try { localStorage.setItem("heart_qa_seen", latest); } catch {}
+      el.classList.toggle("hidden", !qaCache.some(isNewQa));
     }
     setTimeout(() => { if (!qaCache) loadQa(); }, 2500);   // 탭 점 표시용으로 미리 한 번 받아둬요
     async function loadQa() {
