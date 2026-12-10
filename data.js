@@ -42,11 +42,11 @@ window.SITE_DATA = {
     {
       "id": "mwzpj2id7cn8",
       "title": "♥ 작품 업로드 일정",
-      "date": "2026-12-08",
+      "date": "2026-12-10",
       "pinned": false,
-      "body": "♥ **TEAPOT** - 이그노어 합작 이식 **12월 11일 금요일**\n\n이후 **포스타입** 늘봄 셰어하우스 **윤도하** 개인 캐릭터톡 제작 예정입니다 ♥",
-      "createdAt": "2026-12-08T06:57:25.719Z",
-      "editedAt": "2026-12-08T06:57:25.719Z",
+      "body": "♥ **TEAPOT** - 이그노어 합작 이식 **12월 18일 금요일**\n\n이후 **포스타입** 늘봄 셰어하우스 **윤도하** 개인 캐릭터톡 제작 예정입니다 ♥",
+      "createdAt": "2026-12-10T02:12:01.361Z",
+      "editedAt": "2026-12-10T02:12:01.361Z",
       "onPosts": true
     }
   ],
@@ -586,7 +586,6 @@ window.SITE_DATA = {
       "world": "😈인외판타지 | 이그노어",
       "tagline": "마침 배고팠는데, 잘 먹을게요♥",
       "tags": [
-        "WHIF",
         "TINGLE",
         "합작"
       ],
@@ -600,7 +599,6 @@ window.SITE_DATA = {
       "link": "",
       "previewPos": 16,
       "links": {
-        "WHIF": "https://www.whif.io/characters/3c5213aa-4fbe-4e66-9e83-e3426b2b941d",
         "TINGLE": "https://tingle.chat/chat/characters/53922",
         "합작": "https://www.whif.io/universes/7f9e2f76-569c-4d3c-ae0d-4577f7760b1d"
       },
@@ -612,9 +610,9 @@ window.SITE_DATA = {
       "cardKey": "1vy5l3r",
       "birthday": "12-31",
       "port": true,
-      "portNote": "TEAPOT · 12월 11일",
-      "portDate": "2026-12-11",
-      "updatedAt": "2026-12-03T03:25:13.601Z",
+      "portNote": "TEAPOT · 12월 18일",
+      "portDate": "2026-12-18",
+      "updatedAt": "2026-12-10T02:12:18.683Z",
       "images": [
         "images/post-mwrzr4dyeaev-mx5uu9m2-2.webp",
         "images/post-mwrzr4dyeaev-mx5uu9m2-3.webp",
