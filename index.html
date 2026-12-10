@@ -700,6 +700,11 @@
     .qa .a > i { display: flex; align-items: center; justify-content: center; font-style: normal; color: #fff; background: linear-gradient(135deg, #b9a2f6, #7fcdf2); }
     .qa .a b { font-size: .82rem; } .qa .a b em { font-style: normal; font-weight: 500; color: var(--sub); font-size: .72rem; margin-left: 5px; }
     .qa .a p { font-size: .88rem; line-height: 1.6; margin-top: 2px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .qa.is-new { border-color: #d9ccff; box-shadow: 0 0 0 3px rgba(185, 162, 246, .18), 0 6px 18px rgba(140, 120, 240, .12); animation: qaPop .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+    .qa .a b .new-badge { vertical-align: 1px; animation: qaGlow 2.4s ease-in-out infinite; }
+    @keyframes qaPop { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes qaGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(160, 140, 250, 0); } 50% { box-shadow: 0 0 10px 1px rgba(160, 140, 250, .55); } }
+    html.dark .qa.is-new { border-color: #4a3f7a; box-shadow: 0 0 0 3px rgba(150, 120, 255, .15); }
     .qa-more { display: block; width: 100%; padding: 12px; border-radius: 14px; border: 1px dashed #d8cff7; background: none; color: #7c6be6; font-weight: 800; font-size: .85rem; cursor: pointer; }
     html.dark .mcat button { background: #15151e; color: #b8b4cc; } html.dark .mcat button.on { background: linear-gradient(120deg, #a993f4, #74c6f0); color: #fff; }
     html.dark .msg-pubnote { background: linear-gradient(120deg, #231f38, #1a2433); color: #c4b5fd; }
@@ -1336,7 +1341,7 @@
       <button class="tab active" data-view="tweets">게시물<span class="tab-count" id="cntPosts"></span></button>
       <button class="tab" data-view="media">미디어</button>
       <button class="tab" data-view="notice">공지<span class="tab-count" id="cntNotices"></span><span class="tab-new hidden" id="newNotices" aria-label="새 공지"></span></button>
-      <button class="tab" data-view="message">메시지</button>
+      <button class="tab" data-view="message">메시지<span class="tab-new hidden" id="newQa" aria-label="새 답장"></span></button>
     </nav>
 
     <section id="view"></section>
@@ -1876,9 +1881,19 @@
 
     /* ---- 💬 공개 답장 모아보기 ---- */
     const QA_CAT = { port: ARW + " 이식 요청", ask: "❓ 문의", cheer: "💜 응원", etc: "📝 후기" };
+    // ✦ 24시간 안에 단 공개 답장은 NEW · 메시지 탭에 점 (탭 열면 꺼져요)
+    const isNewQa = q => { const t = Date.parse(q.aAt || ""); return !isNaN(t) && Date.now() - t < 86400000; };
+    function qaDot() {
+      const el = $("newQa"); if (!el || !qaCache) return;
+      const latest = qaCache.filter(isNewQa).map(q => q.aAt).sort().pop() || "";
+      let seen = ""; try { seen = localStorage.getItem("heart_qa_seen") || ""; } catch {}
+      el.classList.toggle("hidden", !latest || latest <= seen || view === "message");
+      if (latest && view === "message") try { localStorage.setItem("heart_qa_seen", latest); } catch {}
+    }
+    setTimeout(() => { if (!qaCache) loadQa(); }, 2500);   // 탭 점 표시용으로 미리 한 번 받아둬요
     async function loadQa() {
-      if (qaCache) return drawQa();
-      try { const r = await fetch(MSG_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "qa" }) }); if (!r.ok) return; qaCache = (await r.json()).qa || []; drawQa(); } catch {}
+      if (qaCache) { qaDot(); return drawQa(); }
+      try { const r = await fetch(MSG_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "qa" }) }); if (!r.ok) return; qaCache = (await r.json()).qa || []; qaDot(); drawQa(); } catch {}
     }
     function drawQa() {
       const box = $("qaBox"); if (!box || !qaCache || !qaCache.length) return;
@@ -1886,8 +1901,8 @@
       const avSrc = profile.avatarSmall || profile.avatar, ava = avSrc ? `<img src="${esc(avSrc)}" alt="" />` : `<i>♥</i>`;
       const list = qaOpen ? qaCache : qaCache.slice(0, 3);
       box.innerHTML = `<div class="qa-sec"><div class="qa-hd"><b>💬 답장 모아보기</b><small>제작자가 공개한 답장이에요</small></div>${list.map(q => `
-        <div class="qa">${q.cat && QA_CAT[q.cat] ? `<span class="qa-tg">${QA_CAT[q.cat]}</span>` : ""}<div class="q"><i>Q.</i><span>${escH(q.q)}</span></div><div class="qm">${escH(q.nick || "익명")} · ${md(q.at)}</div>
-          <div class="a">${ava}<div><b>${escH(profile.name || "하트")}<em>${md(q.aAt)}</em></b><p>${escH(q.a)}</p></div></div></div>`).join("")}
+        <div class="qa${isNewQa(q) ? " is-new" : ""}">${q.cat && QA_CAT[q.cat] ? `<span class="qa-tg">${QA_CAT[q.cat]}</span>` : ""}<div class="q"><i>Q.</i><span>${escH(q.q)}</span></div><div class="qm">${escH(q.nick || "익명")} · ${md(q.at)}</div>
+          <div class="a">${ava}<div><b>${escH(profile.name || "하트")}<em>${md(q.aAt)}</em>${isNewQa(q) ? `<span class="new-badge">✦ NEW</span>` : ""}</b><p>${escH(q.a)}</p></div></div></div>`).join("")}
         ${qaCache.length > 3 ? `<button class="qa-more" id="qaMore">${qaOpen ? "접기" : `답장 더 보기 (${qaCache.length - 3})`}</button>` : ""}</div>`;
       if ($("qaMore")) $("qaMore").onclick = () => { qaOpen = !qaOpen; drawQa(); };
     }
