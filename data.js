@@ -610,9 +610,8 @@ window.SITE_DATA = {
       "cardKey": "1vy5l3r",
       "birthday": "12-31",
       "port": true,
-      "portNote": "TEAPOT · 12월 18일",
-      "portDate": "2026-12-18",
-      "updatedAt": "2026-12-10T02:12:18.683Z",
+      "portNote": "TEAPOT · 예정 중",
+      "updatedAt": "2026-12-17T10:05:48.282Z",
       "images": [
         "images/post-mwrzr4dyeaev-mx5uu9m2-2.webp",
         "images/post-mwrzr4dyeaev-mx5uu9m2-3.webp",
