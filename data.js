@@ -629,7 +629,8 @@ window.SITE_DATA = {
       "tags": [
         "TEAPOT",
         "POSTYPE",
-        "BLOOM"
+        "BLOOM",
+        "ZELLO"
       ],
       "image": "images/post-mwrtiya3dc2d-mwt41224.webp",
       "adult": true,
@@ -641,9 +642,9 @@ window.SITE_DATA = {
       "link": "",
       "links": {
         "TEAPOT": "https://teapotchat.com/character/pYQOiCZENdhvDSXFNtGB",
-        "WHIF": "https://www.whif.io/characters/805c5315-1918-4259-bfa1-81f08e46b6d1",
         "POSTYPE": "https://posty.pe/phpwnh2mc",
-        "BLOOM": "https://bloom-ai.me/content/c507c1b6-c632-421a-9a04-ec2f2a53dc7e"
+        "BLOOM": "https://bloom-ai.me/content/c507c1b6-c632-421a-9a04-ec2f2a53dc7e",
+        "ZELLO": "https://zellochat.kr/c/c-3626927b-a67f-40e4-94a2-fe26f1f3e9e5?s=MZJRAC"
       },
       "wm": true,
       "previewPos": 25,
@@ -651,7 +652,8 @@ window.SITE_DATA = {
       "previewZoom": 1,
       "birthday": "08-15",
       "slug": "11",
-      "cardKey": "1axts0k"
+      "cardKey": "1axts0k",
+      "updatedAt": "2026-12-21T08:34:09.117Z"
     },
     {
       "id": "mwrpfr95ttut",
