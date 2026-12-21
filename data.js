@@ -813,7 +813,8 @@ window.SITE_DATA = {
       "tags": [
         "TEAPOT",
         "TINGLE",
-        "TIKITA"
+        "TIKITA",
+        "ZELLO"
       ],
       "image": "images/post-mwrlmy5purob-mwt41224.webp",
       "adult": true,
@@ -825,9 +826,9 @@ window.SITE_DATA = {
       "link": "",
       "links": {
         "TEAPOT": "https://teapotchat.com/character/DYUZO1ey0rJOutVFTvDu",
-        "WHIF": "https://whif.io/characters/b25d7594-d064-491d-bc18-da71224ccc04",
         "TINGLE": "https://tingle.chat/chat/characters/59176",
-        "TIKITA": "https://tikita.ai/story/C8J1N6MH?referrer=1LM8IZ"
+        "TIKITA": "https://tikita.ai/story/C8J1N6MH?referrer=1LM8IZ",
+        "ZELLO": "https://zellochat.kr/c/c-19a6182d-2e83-4483-a785-20b68f18d39e?s=MZJRAC"
       },
       "previewPos": 25,
       "previewX": 50,
@@ -842,7 +843,7 @@ window.SITE_DATA = {
       ],
       "slug": "1",
       "cardKey": "1rd9v5f",
-      "updatedAt": "2026-12-02T07:39:52.432Z"
+      "updatedAt": "2026-12-21T13:42:19.440Z"
     }
   ]
 };
