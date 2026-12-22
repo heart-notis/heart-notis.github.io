@@ -30,6 +30,16 @@ window.SITE_DATA = {
   },
   "notices": [
     {
+      "id": "mxybu22ma71l",
+      "title": "♥ 작품 업데이트 안내",
+      "date": "2026-12-22",
+      "pinned": false,
+      "body": "♥ **ZELLO** - **송재현, 차은호** 신규 명령어 추가\n♥ **TEAPOT** - **송재현, 차은호, 그림자 신사** 신규 명령어 추가",
+      "createdAt": "2026-12-22T06:34:12.668Z",
+      "onPosts": true,
+      "editedAt": "2026-12-22T06:34:12.668Z"
+    },
+    {
       "id": "mxf63bhjbcov",
       "title": "위프 WHIF 플랫폼 제작 중지 공지 ♥",
       "date": "2026-12-10",
