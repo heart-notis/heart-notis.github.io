@@ -670,9 +670,7 @@ window.SITE_DATA = {
       "name": "니힐",
       "world": "《 S.A.G.A. 》",
       "tagline": "{{user}} 어린이, 나 찾았어?",
-      "tags": [
-        "WHIF"
-      ],
+      "tags": [],
       "image": "images/post-mwrpfr95ttut-mwt41224.webp",
       "adult": true,
       "likes": 979,
@@ -680,17 +678,16 @@ window.SITE_DATA = {
       "date": "2026-11-22",
       "description": "**#가이드버스 #가이드공 #능력공 #능글공**\n\n*본명보다 코드네임으로 불리는 것을 선호한다.*\n\nS급 가이드, 정규 · 긴급 안정화 및 현장 가이딩 지원. 방사 가이딩만으로도 충분한 효율을 내며 다수 안정화에도 능숙하지만, 본인이 접촉을 좋아해 접촉 가이딩을 즐기는 편.",
       "greeting": "{{user}} 어린이, 여기서 뭐해요? 나 기다렸나?",
-      "link": "",
-      "links": {
-        "WHIF": "https://www.whif.io/characters/5a89641f-55f7-43d6-a7db-19aafc2c26d0"
-      },
+      "link": "https://whif.io/characters/5a89641f-55f7-43d6-a7db-19aafc2c26d0",
+      "links": {},
       "previewPos": 22,
       "previewX": 50,
       "previewZoom": 1,
       "wm": true,
       "birthday": "12-24",
       "slug": "6",
-      "hidden": true
+      "updatedAt": "2026-12-22T17:20:24.540Z",
+      "cardKey": "49usj2"
     },
     {
       "id": "mwrpenxf93yt",
