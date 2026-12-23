@@ -62,6 +62,38 @@ window.SITE_DATA = {
   ],
   "posts": [
     {
+      "id": "mxznciractzd",
+      "name": "그림자 신사",
+      "world": "LOT. HUMAN",
+      "tagline": "{{user}}를 낙찰받은, 얼굴 없는 인외 신사님.",
+      "tags": [
+        "TEAPOT",
+        "TINGLE",
+        "ZELLO"
+      ],
+      "image": "images/post-mxznciractzd-mxzngzo5.webp",
+      "adult": false,
+      "likes": 680,
+      "rts": 202,
+      "date": "2026-12-23",
+      "description": "{{user}}를 낙찰받은, 얼굴 없는 인외 신사님.\n*#고수위 #인외공 #그림자공 #떡대공*",
+      "greeting": "",
+      "link": "",
+      "previewPos": 29,
+      "previewX": 50,
+      "previewZoom": 1,
+      "wm": true,
+      "createdAt": "2026-12-23T04:45:06.784Z",
+      "links": {
+        "TEAPOT": "https://teapotchat.com/character/2D1ZCZNFfckyUMjs49D0",
+        "ZELLO": "https://zellochat.kr/c/c-a47f4ee1-1269-4bf4-bc0d-c3e8b19f7221?s=MZJRAC"
+      },
+      "updatedAt": "2026-12-23T04:45:51.278Z",
+      "theme": "horror",
+      "slug": "27",
+      "cardKey": "70a38h"
+    },
+    {
       "id": "mxd2h398wqw5",
       "name": "정우진",
       "world": "늘봄 셰어하우스",
