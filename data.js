@@ -72,7 +72,7 @@ window.SITE_DATA = {
         "ZELLO"
       ],
       "image": "images/post-mxznciractzd-mxzngzo5.webp",
-      "adult": false,
+      "adult": true,
       "likes": 680,
       "rts": 202,
       "date": "2026-12-23",
@@ -88,7 +88,7 @@ window.SITE_DATA = {
         "TEAPOT": "https://teapotchat.com/character/2D1ZCZNFfckyUMjs49D0",
         "ZELLO": "https://zellochat.kr/c/c-a47f4ee1-1269-4bf4-bc0d-c3e8b19f7221?s=MZJRAC"
       },
-      "updatedAt": "2026-12-23T05:08:15.130Z",
+      "updatedAt": "2026-12-23T05:08:32.549Z",
       "theme": "horror",
       "slug": "27",
       "cardKey": "70a38h"
