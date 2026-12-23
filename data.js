@@ -77,7 +77,7 @@ window.SITE_DATA = {
       "rts": 202,
       "date": "2026-12-23",
       "description": "{{user}}를 낙찰받은, 얼굴 없는 인외 신사님.\n*#고수위 #인외공 #그림자공 #떡대공*",
-      "greeting": "",
+      "greeting": "무서워하지 않아도 돼, 나의 작은 이. 이쪽으로 와.",
       "link": "",
       "previewPos": 29,
       "previewX": 50,
@@ -88,7 +88,7 @@ window.SITE_DATA = {
         "TEAPOT": "https://teapotchat.com/character/2D1ZCZNFfckyUMjs49D0",
         "ZELLO": "https://zellochat.kr/c/c-a47f4ee1-1269-4bf4-bc0d-c3e8b19f7221?s=MZJRAC"
       },
-      "updatedAt": "2026-12-23T04:45:51.278Z",
+      "updatedAt": "2026-12-23T05:08:15.130Z",
       "theme": "horror",
       "slug": "27",
       "cardKey": "70a38h"
