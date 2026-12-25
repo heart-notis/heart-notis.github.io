@@ -17,12 +17,12 @@ window.SITE_DATA = {
     "avatar": "images/profile-mxfn5p4x.webp",
     "avatarSmall": "images/profile-sm-mxfn5p4x.webp",
     "avatarPosition": "center",
-    "banner": "images/header-mxdb73w2.webp",
+    "banner": "images/header-my2tz5gb.webp",
     "bannerPosition": "center",
     "share": {
-      "title": "하트 (@HEART)",
+      "title": "하트 @HEART",
       "desc": "이식 요청, 문의는 홈페이지로 메시지 남겨주세요 💙",
-      "image": "images/og-mxfn5p4x.jpg",
+      "image": "images/og-my2tz5gb.jpg",
       "auto": true
     },
     "status": "위프 캐릭터 타 플랫폼 이식+비공개 처리 중.",
