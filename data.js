@@ -62,6 +62,38 @@ window.SITE_DATA = {
   ],
   "posts": [
     {
+      "id": "my2vhp5x4cxi",
+      "name": "NOIR",
+      "world": "LOST MERIDIAN",
+      "tagline": "전투 센스 좋아 보이는데, 혹시 길드 생각 있어?",
+      "tags": [],
+      "image": "images/post-my2vhp5x4cxi-my2vn9yf.webp",
+      "adult": true,
+      "likes": 693,
+      "rts": 166,
+      "date": "2026-12-25",
+      "description": "✦ ONLINE\nNOIR 느와르\n전투 직업 | 레벨미러나이트 · Lv.300\n서버 |길드발테른 · 바이퍼 길드장\n\n✦ OFFLINE\n백시후 BAEK SIHU\n나이 | 25세\n성별 | 남성\n키 | 182cm\n직업 | 프리랜서 타투이스트",
+      "greeting": "방금 마지막 패턴 피한 거, 판정 보고 뺀 거야?",
+      "link": "",
+      "previewPos": 27,
+      "previewX": 50,
+      "previewZoom": 1,
+      "images": [
+        "images/post-my2vhp5x4cxi-my2vn9yf-2.webp",
+        "images/post-my2vhp5x4cxi-my2vn9yf-3.webp",
+        "images/post-my2vhp5x4cxi-my2vn9yf-4.webp"
+      ],
+      "wm": true,
+      "birthday": "10-05",
+      "createdAt": "2026-12-25T10:58:13.365Z",
+      "links": {},
+      "spoiler": true,
+      "releaseDate": "2026-12-25",
+      "releaseTime": "20:30",
+      "slug": "28",
+      "cardKey": "8vgcf1"
+    },
+    {
       "id": "mxznciractzd",
       "name": "그림자 신사",
       "world": "LOT. HUMAN",
