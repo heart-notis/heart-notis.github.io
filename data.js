@@ -66,7 +66,9 @@ window.SITE_DATA = {
       "name": "NOIR",
       "world": "LOST MERIDIAN",
       "tagline": "전투 센스 좋아 보이는데, 혹시 길드 생각 있어?",
-      "tags": [],
+      "tags": [
+        "TEAPOT"
+      ],
       "image": "images/post-my2vhp5x4cxi-my2vn9yf.webp",
       "adult": true,
       "likes": 693,
@@ -86,14 +88,16 @@ window.SITE_DATA = {
       "wm": true,
       "birthday": "10-05",
       "createdAt": "2026-12-25T10:58:13.365Z",
-      "links": {},
+      "links": {
+        "TEAPOT": "https://teapotchat.com/character/xgbTyUHedttADzJt6SYS"
+      },
       "spoiler": true,
       "releaseDate": "2026-12-25",
       "releaseTime": "20:30",
       "slug": "28",
-      "cardKey": "8vgcf1",
+      "cardKey": "q1ar2g",
       "theme": "game",
-      "updatedAt": "2026-12-25T10:59:51.709Z"
+      "updatedAt": "2026-12-25T11:38:50.724Z"
     },
     {
       "id": "mxznciractzd",
