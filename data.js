@@ -91,7 +91,9 @@ window.SITE_DATA = {
       "releaseDate": "2026-12-25",
       "releaseTime": "20:30",
       "slug": "28",
-      "cardKey": "8vgcf1"
+      "cardKey": "8vgcf1",
+      "theme": "game",
+      "updatedAt": "2026-12-25T10:59:51.709Z"
     },
     {
       "id": "mxznciractzd",
